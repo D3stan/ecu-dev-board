@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark-sensor bench test wiring</title>
+<meta name="claude:search" content="Wiring diagram for bench testing a small spark-sensor board on a DC CDI ignition with coil and spark plug. Shows a bench supply, an oscilloscope with built-in generator and two probes, the CDI plug top view, the coil, the plug and one common ground point, with colour-coded wires. Setup steps and scope settings follow below the drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#15171a;--mute:#5b6068;--panel:#ffffff;--gnd:#15171a;--ch1:#8a6d00;--v33:#d9480f;--ht:#8b1e1e;--ch2:#0087b3;--rule:#e3e0d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 22px}
+figure{margin:0 0 36px}
+svg{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+svg text{fill:var(--ink);font-family:inherit;font-size:14px}
+svg .wt{fill:#fff}svg .pk{fill:#15171a;font-weight:700;font-size:15px}
+svg .b{font-weight:700}svg .s{font-size:12px}svg .m{text-anchor:middle}
+.w{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.gnd{stroke:var(--gnd)}.v12{stroke:#d62828}.v33{stroke:var(--v33)}.sig{stroke:#7b3fe4}.ig{stroke:#d63aaf}
+.ht{stroke:var(--ht);stroke-width:6}.c1{stroke:var(--ch1)}.c2{stroke:var(--ch2)}.cable{stroke:#6b7078;stroke-width:7}
+.box{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;counter-reset:sec}
+figure,.cols section{background:#fff;border:1px solid #d9d5cc;border-radius:12px;box-shadow:0 1px 3px #0000000f}
+figure{padding:18px}.cols section{padding:0 22px 20px;counter-increment:sec}
+.cols h2{margin:0 -22px 16px;padding:14px 22px;background:#f1eee7;border-bottom:1px solid #d9d5cc;border-radius:12px 12px 0 0;display:flex;gap:12px;align-items:center}
+.cols h2::before{content:counter(sec);flex:none;width:28px;height:28px;border-radius:50%;background:#15171a;color:#fff;font-size:15px;display:grid;place-items:center}
+li+li{border-top:1px solid #eeeae2;padding-top:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+#lang{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #15171a;background:#15171a;color:#fff;cursor:pointer}#lang:hover{background:#fff;color:#15171a}#lang:focus-visible{outline:3px solid #7b3fe4;outline-offset:2px}
+h2{font-size:21px;line-height:1.2;margin:0 0 10px}
+ol,ul{margin:0;padding-inline-start:1.3em}li{margin:0 0 8px}
+.warn{background:#fdecec;border:1px solid #f1b5b5;border-inline-start:6px solid #d62828;border-radius:12px;padding:16px 20px;margin:20px 0 0}
+b{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1 data-it="Test al banco dello spark-sensor">Spark-sensor bench test</h1><button id="lang" type="button">Italiano</button></div>
+<p class="lede" data-it="Scheda in variante C collegata alla CDI a corrente continua, con bobina e candela. Il generatore dell&#x27;oscilloscopio fa scattare la CDI; CH1 legge OUT e CH2 legge OUT_N contemporaneamente.">Variant C board on the DC CDI, coil and plug. The scope's generator fires the CDI; CH1 reads OUT and CH2 reads OUT_N at the same time.</p>
+
+<figure>
+<svg viewBox="0 0 1220 740" role="img" aria-label="Wiring: 12 V through a 3 A fuse to CDI VB; generator through 1 kilohm to SH and its black clip to SL; CDI IG to the coil and to the board's SPARK terminal; 3.3 V to J2 3V3; CH1 to OUT, CH2 to OUT_N, both probe grounds to J2 GND; supply minus, CDI GND, coil tab, plug body and board J1 GND all on one ground point.">
+  <!-- bench supply -->
+  <rect class="box" x="40" y="40" width="300" height="125" rx="10"/>
+  <text x="56" y="66" class="b" data-it="Alimentatore da banco">Bench supply</text>
+  <path class="w gnd" style="stroke-width:3" d="M80,109 Q150,78 220,109"/>
+  <text x="150" y="87" class="s m" data-it="ponticello">link</text>
+  <circle cx="80" cy="118" r="10" fill="#15171a" stroke="var(--ink)" stroke-width="2"/><text x="80" y="123" class="wt m b">−</text>
+  <circle cx="150" cy="118" r="10" fill="#d62828"/><text x="150" y="123" class="wt m b">+</text>
+  <circle cx="220" cy="118" r="10" fill="#15171a" stroke="var(--ink)" stroke-width="2"/><text x="220" y="123" class="wt m b">−</text>
+  <circle cx="285" cy="118" r="10" fill="var(--v33)"/><text x="285" y="123" class="wt m b">+</text>
+  <text x="115" y="153" class="m s">12 V</text><text x="252" y="153" class="m s">3.3 V</text>
+
+  <!-- scope -->
+  <rect class="box" x="780" y="40" width="420" height="130" rx="10"/>
+  <text x="796" y="66" class="b" data-it="Oscilloscopio">Scope</text>
+  <text x="796" y="84" class="s" data-it="a batteria">battery</text>
+  <rect x="900" y="52" width="112" height="78" rx="4" fill="#0d1b1e"/>
+  <path d="M906,112 H940 V82 Q960,82 975,104 T1006,112" fill="none" stroke="#ffd23f" stroke-width="2"/>
+  <path d="M906,66 H952 V96 H960 V66 H1006" fill="none" stroke="#38c6f0" stroke-width="2"/>
+  <text x="815" y="120" class="m s b">GEN</text><text x="1052" y="120" class="m s b">CH1</text><text x="1128" y="120" class="m s b">CH2</text>
+
+  <!-- bases drawn under the wires -->
+  <rect x="60" y="280" width="300" height="190" rx="22" fill="#2b2f33" stroke="#111" stroke-width="2"/>
+  <text x="210" y="303" class="wt m s" data-it="connettore CDI, vista dall&#x27;alto">CDI plug, top view</text>
+  <line x1="210" y1="362" x2="210" y2="408" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <line x1="246" y1="425" x2="269" y2="425" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect x="850" y="300" width="330" height="215" rx="12" fill="#34502f" stroke="#1d2f1b" stroke-width="2"/>
+  <rect x="878" y="308" width="272" height="28" rx="3" fill="#111"/>
+  <rect x="878" y="452" width="124" height="58" rx="3" fill="#4caf6a" stroke="#2e7d46" stroke-width="2"/>
+
+  <!-- 12 V and supply ground -->
+  <path class="w v12" d="M150,127 V230 H115 V328"/>
+  <rect x="143" y="176" width="14" height="36" rx="3" fill="var(--panel)" stroke="#d62828" stroke-width="2.5"/>
+  <text x="166" y="199" class="s" data-it="fusibile 3 A">3 A fuse</text>
+  <path class="w gnd" d="M80,127 V195 H24 V690"/>
+
+  <!-- 3.3 V to J2, hops over the generator cable -->
+  <path class="w v33" d="M285,127 V255 H493 a7,7 0 0 1 14,0 H900 V322"/>
+  <text x="650" y="247" class="s">+3.3 V</text>
+
+  <!-- generator cable, fork to SH (via 1k) and SL -->
+  <path class="w cable" d="M815,150 V215 H500 V385"/>
+  <text x="650" y="207" class="s" data-it="cavo GEN">GEN cable</text>
+  <path class="w sig" d="M500,385 H470 V345 H341"/>
+  <rect x="381" y="336" width="46" height="18" rx="3" fill="var(--panel)" stroke="#7b3fe4" stroke-width="3"/>
+  <text x="404" y="328" class="m s b">1 kΩ</text>
+  <path class="w gnd" d="M500,385 V425 H341"/>
+  <circle cx="500" cy="385" r="6" fill="#6b7078"/>
+  <text x="508" y="378" class="s" data-it="segnale">signal</text><text x="508" y="420" class="s" data-it="pinza nera">black clip</text>
+
+  <!-- CDI plug, top view -->
+  <g id="pins"></g>
+
+  <!-- IG to coil and SPARK, hops over the CDI ground drop -->
+  <path class="w gnd" d="M210,442 V690"/>
+  <path class="w ig" d="M115,442 V540 H203 a7,7 0 0 1 14,0 H910 V481"/>
+  <text x="300" y="532" class="s b">IG</text>
+
+  <!-- coil -->
+  <path class="w ig" d="M600,540 V572"/>
+  <circle cx="600" cy="540" r="6" fill="#d63aaf"/>
+  <rect x="570" y="572" width="150" height="66" rx="12" fill="#3a3f45"/>
+  <text x="645" y="610" class="wt m b" data-it="bobina">coil</text>
+  <rect x="690" y="638" width="20" height="10" fill="#9aa0a6"/>
+  <path class="w gnd" d="M700,648 V690"/>
+  <path class="w ht" d="M720,600 H752 V556 H790 V566" />
+  <text x="728" y="590" class="s" data-it="AT">HT</text>
+
+  <!-- spark plug -->
+  <rect x="783" y="562" width="14" height="10" fill="#9aa0a6"/>
+  <rect x="777" y="572" width="26" height="38" rx="4" fill="#f4f4f2" stroke="#999"/>
+  <rect x="772" y="610" width="36" height="18" fill="#9aa0a6" stroke="#555"/>
+  <rect x="780" y="628" width="20" height="20" fill="#b8bcc0" stroke="#666"/>
+  <path d="M782,633 H798 M782,638 H798 M782,643 H798" stroke="#666"/>
+  <path d="M790,648 V656 M784,660 l5,4 -3,3 6,4" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="w gnd" d="M808,619 H840 V690"/>
+  <text x="850" y="612" class="s" data-it="corpo candela">spark plug body</text>
+
+  <!-- probes -->
+  <circle cx="815" cy="142" r="11" fill="#c9cdd2" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="1052" cy="142" r="11" fill="#c9cdd2" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="1128" cy="142" r="11" fill="#c9cdd2" stroke="var(--ink)" stroke-width="2"/>
+  <path class="w c1" style="stroke-width:5" d="M1052,153 V215"/>
+  <rect x="1044" y="215" width="16" height="44" rx="6" fill="var(--ch1)"/>
+  <path class="w c1" style="stroke-width:2.5" d="M1052,259 V322"/>
+  <path class="w gnd" style="stroke-width:3" d="M1044,248 H976 V322"/>
+  <path class="w c2" style="stroke-width:5" d="M1128,153 V215"/>
+  <rect x="1120" y="215" width="16" height="44" rx="6" fill="var(--ch2)"/>
+  <path class="w c2" style="stroke-width:2.5" d="M1128,259 V322"/>
+  <path class="w gnd" style="stroke-width:3" d="M1120,250 H1112 V276 H1059 a7,7 0 0 0 -14,0 H976"/>
+  <circle cx="976" cy="276" r="5" fill="var(--gnd)"/>
+  <text x="1140" y="242" class="s" data-it="sonda">probe</text>
+  <text x="906" y="238" class="s" data-it="pinze di massa">ground clips</text>
+
+  <!-- spark-sensor board, rotated so J2 is on top -->
+  <g id="j2"></g>
+  <text x="1015" y="404" class="wt m b">spark-sensor v1</text>
+  <text x="1015" y="424" class="wt m s" data-it="variante C">variant C</text>
+  <path class="w gnd" d="M970,481 V690"/>
+  <circle cx="910" cy="481" r="15" fill="#e8f5ec" stroke="#2e7d46" stroke-width="2"/>
+  <circle cx="970" cy="481" r="15" fill="#e8f5ec" stroke="#2e7d46" stroke-width="2"/>
+  <path d="M900,481 H920 M960,481 H980" stroke="#2e7d46" stroke-width="3"/>
+  <text x="910" y="444" class="wt m s b">SPARK</text><text x="970" y="444" class="wt m s b">GND</text>
+  <text x="1012" y="486" class="wt s">J1</text><text x="1158" y="356" class="wt s">J2</text>
+
+  <!-- common ground point -->
+  <line x1="24" y1="690" x2="990" y2="690" stroke="var(--gnd)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="210" cy="690" r="7" fill="var(--gnd)"/><circle cx="700" cy="690" r="7" fill="var(--gnd)"/>
+  <circle cx="840" cy="690" r="7" fill="var(--gnd)"/><circle cx="970" cy="690" r="7" fill="var(--gnd)"/>
+  <text x="507" y="722" class="m b" data-it="punto GND (massa comune)">GND point</text>
+</svg>
+<figcaption data-it="Ogni filo di massa termina sull&#x27;unico punto GND o su J2 GND. I piccoli archi indicano fili che si incrociano senza collegarsi. Le linee tratteggiate nel connettore sono collegamenti già presenti al suo interno.">Every ground line ends on the one GND point or on J2 GND. Small arcs are crossings, not joins. The dashed lines in the plug are links already inside it.</figcaption>
+</figure>
+
+<div class="cols">
+<section>
+<h2 data-it="Collega tutto a strumenti spenti">Wire it with everything off</h2>
+<ol>
+<li data-it="Verifica che la scheda sia la variante C: R1 e R2 da 2,2k, Q1 e R5 montati, D3 non montato.">Check the board is variant C: R1 and R2 are 2.2k, Q1 and R5 are fitted, D3 is empty.</li>
+<li data-it="Prepara prima il punto GND: un bullone o una morsettiera. Lì vanno il negativo dell&#x27;alimentatore, il GND della CDI, la linguetta della bobina, il corpo della candela e il GND di J1.">Make the GND point first: one bolt or terminal strip. Supply minus, CDI GND, the coil tab, the plug body and J1 GND all go there.</li>
+<li data-it="Collega il negativo dei 12 V dell&#x27;alimentatore al negativo dei 3,3 V. Se sono già in comune internamente, il ponticello non fa danni.">Link the supply's 12 V minus to its 3.3 V minus. If they are already common inside, the link does no harm.</li>
+<li data-it="Il corpo della candela deve essere collegato al punto GND prima che la CDI scatti anche una sola volta. Se la scintilla non ha dove scoccare, la bobina scarica al proprio interno o verso la CDI.">The plug body must sit on the GND point before the CDI ever fires. A coil with nowhere to spark arcs inside itself or into the CDI.</li>
+<li data-it="Il generatore e le due sonde condividono la stessa massa all&#x27;interno dell&#x27;oscilloscopio, quindi la sua massa finisce comunque sul punto GND. Per questo il GND della scheda va sul GND della CDI e SPARK va su IG, come previsto dalla variante C.">The scope's generator and both probes share one ground inside the scope, so its ground ends up on the GND point anyway. That is why the board's GND goes on the CDI GND and SPARK goes on IG, the way variant C expects.</li>
+</ol>
+</section>
+<section>
+<h2 data-it="Accendi in questo ordine">Power up in this order</h2>
+<ol>
+<li data-it="Accendi i 3,3 V, con limite di corrente di circa 50 mA. OUT_N deve stare a 3,3 V (R5 fa da pull-up) e OUT a 0 V. Se non è così, fermati qui.">3.3 V on, current limit about 50 mA. OUT_N should sit at 3.3 V (R5 pulls it up) and OUT at 0 V. If not, stop here.</li>
+<li data-it="Accendi i 12 V, con limite di corrente iniziale di circa 1 A. Alzalo verso 3 A solo se la CDI non si carica.">12 V on, current limit about 1 A to start. Raise it towards 3 A only if the CDI does not charge.</li>
+<li data-it="Attiva l&#x27;uscita del generatore con le impostazioni che già fanno scoccare la scintilla alla tua CDI. Parti piano, da 5 a 10 Hz.">Generator output on, with the settings that already make your CDI spark. Start slow, 5 to 10 Hz.</li>
+<li data-it="Spegni in ordine inverso: generatore, 12 V e infine 3,3 V.">Switch off in reverse: generator, 12 V, then 3.3 V.</li>
+</ol>
+</section>
+<section>
+<h2 data-it="Impostazioni dell&#x27;oscilloscopio">Scope settings</h2>
+<ul>
+<li data-it="Sonde su 10x e canali dell&#x27;oscilloscopio impostati su 10x.">Probes on 10x, scope channels set to 10x.</li>
+<li data-it="CH1 e CH2 a 1 V/div, accoppiamento DC, entrambe le linee dello zero visibili sullo schermo.">CH1 and CH2 at 1 V/div, DC coupled, both zero lines on screen.</li>
+<li data-it="Base dei tempi a 20 µs/div per vedere l&#x27;impulso, a 1 ms/div per vedere la scarica di OUT.">Timebase 20 µs/div to see the pulse, 1 ms/div to see OUT decay.</li>
+<li data-it="Tieni corti i cavi di massa delle sonde; se ce l&#x27;hai, usa la molla di massa. La scintilla può causare disturbi su entrambi i canali: cerca un impulso della durata giusta, non un picco sottilissimo.">Keep probe ground leads short, a ground spring if you have one. The spark can put glitches on both channels; look for a pulse of the right width, not a needle.</li>
+<li data-it="Trigger: singolo, sul fronte di discesa di CH2 a 1,6 V. Se non scatta mai, prova il fronte di salita di CH1 a 1,6 V.">Trigger: single, CH2 falling edge at 1.6 V. If nothing ever triggers, try CH1 rising edge at 1.6 V.</li>
+</ul>
+</section>
+<section>
+<h2 data-it="Cosa dovresti vedere">What you should see</h2>
+<ul>
+<li data-it="&lt;b&gt;OUT_N (CH2)&lt;/b&gt; scende da 3,3 V a quasi 0 V per alcune decine di µs ogni volta che IG va in negativo."><b>OUT_N (CH2)</b> drops from 3.3 V to near 0 V for tens of µs each time IG swings negative.</li>
+<li data-it="&lt;b&gt;OUT (CH1)&lt;/b&gt; sale a circa 4–4,3 V ogni volta che IG va in positivo, poi ridiscende in pochi ms (C1 e R3, costante di tempo di 4,7 ms)."><b>OUT (CH1)</b> jumps up to about 4 to 4.3 V each time IG swings positive, then falls back over a few ms (C1 and R3, 4.7 ms time constant).</li>
+<li data-it="L&#x27;impulso su IG oscilla, quindi entrambe le uscite possono dare un impulso per una sola scintilla. Il test è superato se vedi un impulso pulito su OUT_N per ogni scintilla, cioè uno per ogni periodo del generatore.">The IG pulse rings, so both outputs may pulse on one spark. The pass mark is one clean OUT_N pulse per spark, so one per generator period.</li>
+</ul>
+</section>
+</div>
+
+<p class="warn" data-it="&lt;b&gt;Su IG ci sono alcune centinaia di volt.&lt;/b&gt; Non toccare J1, R1 o R2 mentre il generatore è attivo. R1 e R2 sono componenti 0805 da circa 150 V ciascuno, quindi la scheda regge circa 300 V su J1. &lt;b&gt;Il cavo AT e la candela portano decine di kV:&lt;/b&gt; tieni lontane mani e sonde e non far mai scattare la CDI con il corpo della candela scollegato dal punto GND."><b>IG carries a few hundred volts.</b> Don't touch J1, R1 or R2 while the generator runs. R1 and R2 are 0805 parts, about 150 V each, so the board is good for roughly 300 V at J1. <b>The HT lead and plug carry tens of kV:</b> keep hands and probes away, and never fire with the plug body off the GND point.</p>
+</main>
+<script>
+{
+  const tr=[...document.querySelectorAll("[data-it]")].map(e=>[e,e.innerHTML]);
+  let it=false;const b=document.getElementById("lang");
+  b.onclick=()=>{it=!it;for(const [e,en] of tr)e.innerHTML=it?e.dataset.it:en;b.textContent=it?"English":"Italiano";document.documentElement.lang=it?"it":"en"};
+  const cdi=[['VB',115,345],['SD',210,345],['SH',305,345],['IG',115,425],['GND',210,425],['SL',305,425]];
+  document.getElementById('pins').innerHTML=cdi.map(([n,x,y])=>`<rect x="${x-36}" y="${y-17}" width="72" height="34" rx="3" fill="#c9cdd2" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+5}" class="pk m">${n}</text>`).join('');
+  const j2=[['3V3',900],['GND',976],['OUT',1052],['OUT_N',1128]];
+  document.getElementById('j2').innerHTML=j2.map(([n,x])=>`<rect x="${x-8}" y="314" width="16" height="16" fill="#e2b84b"/><text x="${x}" y="356" class="wt m s b">${n}</text>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+(version 1)
+(rule hv_to_others
+  (condition "A.NetClass == 'HV' && B.NetClass == 'Default'")
+  (constraint clearance (min 1.0mm)))
+(rule det_to_others
+  (condition "A.NetClass == 'DET' && B.NetClass == 'Default'")
+  (constraint clearance (min 0.4mm)))
