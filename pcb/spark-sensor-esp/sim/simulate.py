@@ -87,7 +87,7 @@ def simulate(points, stop, front="gate", c=C1, rs=3 * R1, re=R_E, temp=25, vdd=V
     net += ["ri vdd pin 45k", "cpin pin 0 8p", "dp1 pin vdd clamp\ndp2 0 pin clamp"]   # inside the ESP32-S3
     step = step or min(1e-6, stop / 2000)
     text = "\n".join(net) + MODELS + f".temp {temp}\n.options method=gear reltol=1e-3\n.tran {step} {stop} 0 {step}\n.end"
-    r = run(text, ["pin", "col", "e", "g"] if front == "gate" else ["pin", "col", "e"])
+    r = run(text, ["pin", "col", "e", "g", "y"] if front == "gate" else ["pin", "col", "e"])
     return r
 
 
@@ -182,9 +182,9 @@ def stress_rows():
     rows = []
     for name, pts, kw in stress():
         r = simulate(pts, 2.5e-3 if "burst" in name else 100e-6, **kw)
-        # the pin is reached through 1k from a gate that swings 0..VDD, so its current is what 1k and 45k allow
+        amps = max(abs(y - p) for y, p in zip(r["y"], r["pin"])) / 1000        # through R7, 1k
         rows.append((name, len(edges(r)), min(r["e"]), max(r["e"]), min(r["col"]), min(r["g"]),
-                     min(r["pin"]), max(r["pin"])))
+                     min(r["pin"]), max(r["pin"]), amps * 1e3))
     return rows
 
 
@@ -224,9 +224,10 @@ def tables():
            for n, r in (("not fitted", None), ("470", 470), ("330", 330), ("220", 220), ("**150**", 150),
                         ("120", 120), ("100", 100), ("68", 68), ("47", 47))])
     table("What the parts and the ESP pin see",
-          ["Case", "falling edges at the pin", "Q1 emitter, V", "Q1 collector, lowest V", "gate input, lowest V", "ESP pin, V"],
-          [(n, e, f"{a:.2f} to {b:.2f}", fmt(c), fmt(g), f"{p:.2f} to {q:.2f}")
-           for n, e, a, b, c, g, p, q in stress_rows()])
+          ["Case", "falling edges at the pin", "Q1 emitter, V", "Q1 collector, lowest V", "gate input, lowest V",
+           "ESP pin, V", "ESP pin, highest mA"],
+          [(n, e, f"{a:.2f} to {b:.2f}", fmt(c), fmt(g), f"{p:.2f} to {q:.2f}", fmt(i))
+           for n, e, a, b, c, g, p, q, i in stress_rows()])
     table("Load on one series resistor, 20 us flat pulses, 250 per second",
           ["Series resistors", "Spark", "volts each", "peak W", "uJ per pulse", "mean mW"],
           [(n, f"{v} V", fmt(d["volts"], 0), fmt(d["peak"], 1), fmt(d["energy"] * 1e6, 0), fmt(d["mean"] * 1e3, 0))
@@ -260,11 +261,11 @@ def check():
     for v in (-25, -40):
         e = ride(40e-3, -150, 2, burst(8.2e-3, v))
         ok(f"two turns at 1,500 rpm with the burst to {v} V: 2 edges", len(e) == 2, f"{len(e)} edges")
-    for name, n, elo, ehi, col, g, plo, phi in stress_rows():
+    for name, n, elo, ehi, col, g, plo, phi, mamps in stress_rows():
         want = 1 if name.startswith("spark") else 0
         clamp = max(0, -0.5 - col) / R_FILT * 1e6     # into the gate's input clamp, 50 mA allowed
-        ok(name, n == want and ehi < 6 and clamp < 100 and plo > -0.3 and phi < VDD + 0.3,
-           f"{n} edges, emitter {elo:.2f} to {ehi:.2f} V, gate input {g:.2f} V and {clamp:.0f} uA, pin {plo:.2f} to {phi:.2f} V")
+        ok(name, n == want and ehi < 6 and clamp < 100 and plo > -0.3 and phi < VDD + 0.3 and mamps < 5,
+           f"{n} edges, emitter {elo:.2f} to {ehi:.2f} V, gate input {g:.2f} V and {clamp:.0f} uA, pin {plo:.2f} to {phi:.2f} V, {mamps:.2f} mA")
     r = resistor_load(400 * 1.02)
     # 150 V: UniRoyal 0805 working voltage. 12 W: Vishay CRCW0805 curve for repeated 20 us pulses, as a guide.
     ok("series resistors at 400 V", r["volts"] < 150 and r["peak"] < 12 and r["mean"] < 0.0625,

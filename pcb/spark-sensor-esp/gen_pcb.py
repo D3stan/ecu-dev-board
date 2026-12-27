@@ -327,7 +327,7 @@ def add_text(board, side, text, x, y, h, angle, just):
     t.SetText(text)
     t.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS)
     t.SetMirrored(side == "B")
-    t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(h), pcbnew.FromMM(h)))
+    t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(h * (0.85 if angle else 1)), pcbnew.FromMM(h)))  # rows: 2.54 mm pitch
     t.SetTextThickness(pcbnew.FromMM(max(SILK_T, 0.15 * h)))
     t.SetHorizJustify({"c": pcbnew.GR_TEXT_H_ALIGN_CENTER, "l": pcbnew.GR_TEXT_H_ALIGN_LEFT,
                        "r": pcbnew.GR_TEXT_H_ALIGN_RIGHT}[just])
@@ -423,7 +423,7 @@ def main():
         add_text(board, *args)
     for pts in SILK_LINES:
         add_poly_shape(board, pcbnew.F_SilkS, pts, 0.15)
-    add_rsp_logo(board, cx=12.4, cy=26.0, scale=0.4)
+    add_rsp_logo(board, cx=12.9, cy=26.0, scale=0.37)
 
     board.BuildConnectivity()
     assert pcbnew.SaveBoard(PCB_FILE, board, True)  # True: leave the .kicad_pro untouched
