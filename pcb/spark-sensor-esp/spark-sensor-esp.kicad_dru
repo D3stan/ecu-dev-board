@@ -1,11 +1,15 @@
 (version 1)
-# HV: SPARK, HV1, HV2, up to 400 V. DET: EMIT, never above 1.2 V, but one resistor away from HV2.
+# HV: SPARK, HV1, HV2, up to 400 V. DET: EMIT, never above 1.2 V.
 (rule hv_to_others
   (condition "A.NetClass == 'HV' && B.NetClass == 'Default'")
   (constraint clearance (min 1.0mm)))
 (rule hv_to_det
   (condition "A.NetClass == 'HV' && B.NetClass == 'DET'")
+  (constraint clearance (min 1.0mm)))
+# The two pads of R3 itself: 133 V between them, and an 0805 footprint leaves 0.8 mm. The last rule that fits wins.
+(rule inside_r3
+  (condition "A.memberOfFootprint('R3') && B.memberOfFootprint('R3')")
   (constraint clearance (min 0.8mm)))
 (rule det_to_others
   (condition "A.NetClass == 'DET' && B.NetClass == 'Default'")
-  (constraint clearance (min 0.3mm)))
+  (constraint clearance (min 0.4mm)))

@@ -247,7 +247,7 @@ def check():
     ok("trigger level near -60 V at 25 C", -66 < t[25] < -54, f"{t[25]:.1f} V")
     ok("trigger level 0 to 85 C stays between -75 and -45 V", -75 < t[0] and t[85] < -45, f"{t[0]:.1f} to {t[85]:.1f} V")
     v1 = trigger(**V1)
-    ok("same model gives the level the bench found on v1 with 47 ohm (-60 V)", -66 < v1 < -54, f"{v1:.1f} V")
+    ok("same model agrees with the hand calculation for v1 with 47 ohm (-60 V)", -66 < v1 < -54, f"{v1:.1f} V")
     d = {v: [first_edge(v, **k) for k in corners()] for v in (-150, -400)}
     ok("first edge at -150 V within 3 us, all limits", all(x and x < 3 for x in d[-150]), f"{min(d[-150]):.2f} to {max(d[-150]):.2f} us")
     ok("-150 against -400 V moves the edge less than 2 us", max(d[-150]) - min(d[-400]) < 2, f"{max(d[-150]) - min(d[-400]):.2f} us")
