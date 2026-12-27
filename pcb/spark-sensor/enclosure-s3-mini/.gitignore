@@ -1,0 +1,3 @@
+# Fusion leaves account data in every .f3d, see README. board.step comes from kicad-cli
+*.f3d
+board.step
