@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "spark-sensor")
-		(rev "1")
+		(rev "1.1")
 		(comment 1 "Spark detection envelope circuit, from Sensor.kicad_sch ENVELOPE path")
 	)
 	(lib_symbols
@@ -2084,7 +2084,7 @@
 		)
 		(uuid "f2dd4d30-a99d-5f5e-8190-32f9316d7a61")
 	)
-	(text "Spark sensor: envelope detector for a wire tap on a CDI ignition primary.\nMeasured signal: one spike of about 150 V that returns to 0 V in about 20 us\n(CDI primary pulse). Board output: ENV through R4 (OUT), or OUT_N in variant C.\n\nFitting (one PCB, the fitted parts set the variant). Values shown are variant B.\nA  tested copy:    R2 = 0R,    R1 = 4.7k,  D3 not fitted,  Q1 and R5 not fitted\nB  protected:      R2 = 2.2k,  R1 = 2.2k,  D3 fitted,       Q1 and R5 not fitted  (default)\nC  common ground:  R2 = 2.2k,  R1 = 2.2k,  D3 not fitted,  Q1 and R5 fitted, OUT unused\nAll other parts are fitted in every variant. A and B expect a positive pulse on\nSPARK_IN relative to board GND (ESP32 supply floating from the motorcycle).\nC is for an ESP32 sharing ground with the motorcycle: negative pulse, active-low OUT_N."
+	(text "Spark sensor: envelope detector for a wire tap on a CDI ignition primary.\nMeasured signal: one spike of about 150 V that returns to 0 V in about 20 us\n(CDI primary pulse). Board output: ENV through R4 (OUT), or OUT_N in variant C.\n\nFitting (one PCB, the fitted parts set the variant). Values shown are variant B.\nA  tested copy:    R2 = 0R,    R1 = 4.7k,  D3 not fitted,  Q1, R5 and R6 not fitted\nB  protected:      R2 = 2.2k,  R1 = 2.2k,  D3 fitted,       Q1, R5 and R6 not fitted  (default)\nC  common ground:  R2 = 2.2k,  R1 = 2.2k,  D3 not fitted,  Q1, R5 and R6 = 47R fitted, OUT unused\nAll other parts are fitted in every variant. A and B expect a positive pulse on\nSPARK_IN relative to board GND (ESP32 supply floating from the motorcycle).\nC is for an ESP32 sharing ground with the motorcycle: negative pulse, active-low OUT_N."
 		(exclude_from_sim no)
 		(at 25.4 137.16 0)
 		(effects
@@ -2250,6 +2250,16 @@
 			(type default)
 		)
 		(uuid "1e9b6bb5-aae8-54c0-a78b-8c2bc7da9e36")
+	)
+	(wire
+		(pts
+			(xy 104.14 124.46) (xy 109.22 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c442878-e45a-5432-94d3-41d77e6c06ef")
 	)
 	(wire
 		(pts
@@ -2513,6 +2523,16 @@
 	)
 	(wire
 		(pts
+			(xy 116.84 124.46) (xy 121.92 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2f99cce-8bdd-51c3-97fc-cf0db9eb8751")
+	)
+	(wire
+		(pts
 			(xy 175.26 76.2) (xy 189.23 76.2)
 		)
 		(stroke
@@ -2649,13 +2669,13 @@
 	)
 	(global_label "DET_A"
 		(shape passive)
-		(at 104.14 124.46 0)
+		(at 104.14 124.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "d4bc7440-3ce8-54eb-861e-720e0ddbb94a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
@@ -2745,7 +2765,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 104.14 96.52 0)
+		(at 215.9 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2753,9 +2773,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0db2f749-6afb-5501-b53c-2075d93500c5")
-		(property "Reference" "#PWR011"
-			(at 104.14 96.52 0)
+		(uuid "01f79788-079f-56db-9fbc-8a10c24b9eb2")
+		(property "Reference" "#PWR013"
+			(at 215.9 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2766,7 +2786,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 104.14 92.964 0)
+			(at 215.9 110.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2776,7 +2796,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 104.14 96.52 0)
+			(at 215.9 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2787,7 +2807,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 96.52 0)
+			(at 215.9 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2798,7 +2818,161 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 96.52 0)
+			(at 215.9 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "64a49954-17e0-556e-a550-c0e6aefce09e")
+		)
+		(instances
+			(project "spark-sensor"
+				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d4fa654-8180-58d1-8da3-49d63c28f52d")
+		(property "Reference" "#PWR016"
+			(at 231.14 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 231.14 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 231.14 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d55dabbc-0daf-5b25-933d-6f943f068ea1")
+		)
+		(instances
+			(project "spark-sensor"
+				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 121.92 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0db2f749-6afb-5501-b53c-2075d93500c5")
+		(property "Reference" "#PWR011"
+			(at 121.92 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.92 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2996,7 +3170,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 231.14 114.3 0)
+		(at 215.9 121.92 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3006,7 +3180,7 @@
 		(dnp no)
 		(uuid "1c578016-0d73-55be-adc6-28b102b94bd0")
 		(property "Reference" "#FLG014"
-			(at 231.14 114.3 0)
+			(at 215.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3017,7 +3191,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 231.14 110.49 0)
+			(at 215.9 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3027,7 +3201,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 114.3 0)
+			(at 215.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3038,7 +3212,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 114.3 0)
+			(at 215.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3049,7 +3223,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 231.14 114.3 0)
+			(at 215.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3152,7 +3326,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 215.9 114.3 0)
+		(at 104.14 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3162,7 +3336,7 @@
 		(dnp no)
 		(uuid "2a57823b-fc67-5d48-84db-97c6117fd56b")
 		(property "Reference" "#PWR012"
-			(at 215.9 114.3 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3173,7 +3347,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 215.9 110.744 0)
+			(at 104.14 92.964 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3183,7 +3357,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 114.3 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3194,7 +3368,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 114.3 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3205,7 +3379,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 114.3 0)
+			(at 104.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3378,6 +3552,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 113.03 124.46 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "46719c0f-f7b9-5bbd-b405-a22796c308b9")
+		(property "Reference" "R6"
+			(at 113.03 127 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47R"
+			(at 113.03 128.905 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 113.03 124.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 124.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 113.03 124.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Fit" "fit in variant C only"
+			(at 113.03 130.81 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7365efea-9794-57b0-bdc4-c4463583d8cc")
+		)
+		(pin "2"
+			(uuid "277f2291-ee34-51ad-904b-9263108dab74")
+		)
+		(instances
+			(project "spark-sensor"
+				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 180.34 95.25 0)
 		(unit 1)
@@ -3451,83 +3714,6 @@
 			(project "spark-sensor"
 				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
 					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 231.14 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5bde0319-17b5-5377-b58d-d533d0c7b591")
-		(property "Reference" "#PWR015"
-			(at 231.14 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 231.14 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 231.14 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 231.14 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 231.14 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d8d7c129-f4b2-503d-8f75-ef555156bbc5")
-		)
-		(instances
-			(project "spark-sensor"
-				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
-					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -3693,11 +3879,11 @@
 		(pin "1"
 			(uuid "399d8fde-44ea-59bc-a484-9d4b0662b290")
 		)
-		(pin "3"
-			(uuid "5e5247dc-e4f9-5edb-b455-a4c2d74e9684")
-		)
 		(pin "2"
 			(uuid "27c7c9f7-0cbf-5d56-80f2-59443cdc0f55")
+		)
+		(pin "3"
+			(uuid "5e5247dc-e4f9-5edb-b455-a4c2d74e9684")
 		)
 		(instances
 			(project "spark-sensor"
@@ -4330,11 +4516,11 @@
 		(pin "1"
 			(uuid "484e6257-fbd5-511b-8700-1e598ea1486f")
 		)
-		(pin "3"
-			(uuid "fde2bd37-7886-5ffd-b91f-5b87f86213ce")
-		)
 		(pin "2"
 			(uuid "9e58d979-7358-5eb1-b920-b408501d717f")
+		)
+		(pin "3"
+			(uuid "fde2bd37-7886-5ffd-b91f-5b87f86213ce")
 		)
 		(instances
 			(project "spark-sensor"
@@ -4494,6 +4680,83 @@
 			(project "spark-sensor"
 				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
 					(reference "#PWR005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 231.14 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ab9efe05-fd62-5455-9a3f-0091f1ae9d04")
+		(property "Reference" "#FLG015"
+			(at 231.14 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 231.14 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 231.14 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "55039b5a-4163-5291-8560-19380cd779b0")
+		)
+		(instances
+			(project "spark-sensor"
+				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
+					(reference "#FLG015")
 					(unit 1)
 				)
 			)
@@ -4879,83 +5142,6 @@
 			(project "spark-sensor"
 				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
 					(reference "#PWR003")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 215.9 121.92 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e1b129d5-505c-51f2-8d7d-6790853dfe10")
-		(property "Reference" "#FLG013"
-			(at 215.9 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 215.9 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 215.9 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 215.9 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 215.9 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d277b371-3b57-58af-b8ce-de6e353f6439")
-		)
-		(instances
-			(project "spark-sensor"
-				(path "/3ce6f095-25d0-539e-998c-ebeaf6725322"
-					(reference "#FLG013")
 					(unit 1)
 				)
 			)

@@ -246,8 +246,12 @@ place("Q1", "Transistor_BJT:Q_NPN_BEC", "MMBT3904", 101.6, 114.3, fp=SOT23, dx=5
 place("R5", "Device:R", "10k", 104.14, 100.33, fp=R0805, extra="fit in variant C only")
 wire(P("Q1", "1"), (91.44, P("Q1", "1")[1]), (91.44, 116.84))
 power("GND", 91.44, 116.84)
-wire(P("Q1", "2"), (104.14, 124.46))
-glabel("DET_A", 104.14, 124.46, 0)
+# R6 sets how deep SPARK must go before Q1 turns on (about -60 V with 47R)
+place("R6", "Device:R", "47R", 113.03, 124.46, rot=90, fp=R0805, fields="below", extra="fit in variant C only")
+wire(P("Q1", "2"), (104.14, 124.46), P("R6", "1"))
+glabel("DET_A", 104.14, 124.46, 180)
+wire(P("R6", "2"), (121.92, 124.46))
+power("GND", 121.92, 124.46)
 wire(P("Q1", "3"), (104.14, 106.68), P("R5", "2"))
 wire((104.14, 106.68), (96.52, 106.68))
 glabel("OUT_N", 96.52, 106.68, 180, "output")
@@ -272,9 +276,9 @@ note("Spark sensor: envelope detector for a wire tap on a CDI ignition primary.\
      "(CDI primary pulse). Board output: ENV through R4 (OUT), or OUT_N in variant C.\n"
      "\n"
      "Fitting (one PCB, the fitted parts set the variant). Values shown are variant B.\n"
-     "A  tested copy:    R2 = 0R,    R1 = 4.7k,  D3 not fitted,  Q1 and R5 not fitted\n"
-     "B  protected:      R2 = 2.2k,  R1 = 2.2k,  D3 fitted,       Q1 and R5 not fitted  (default)\n"
-     "C  common ground:  R2 = 2.2k,  R1 = 2.2k,  D3 not fitted,  Q1 and R5 fitted, OUT unused\n"
+     "A  tested copy:    R2 = 0R,    R1 = 4.7k,  D3 not fitted,  Q1, R5 and R6 not fitted\n"
+     "B  protected:      R2 = 2.2k,  R1 = 2.2k,  D3 fitted,       Q1, R5 and R6 not fitted  (default)\n"
+     "C  common ground:  R2 = 2.2k,  R1 = 2.2k,  D3 not fitted,  Q1, R5 and R6 = 47R fitted, OUT unused\n"
      "All other parts are fitted in every variant. A and B expect a positive pulse on\n"
      "SPARK_IN relative to board GND (ESP32 supply floating from the motorcycle).\n"
      "C is for an ESP32 sharing ground with the motorcycle: negative pulse, active-low OUT_N.",
@@ -327,7 +331,7 @@ def sym_text(s):
 
 body = [f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {q(ROOT)})',
         '(paper "A4")',
-        '(title_block (title "spark-sensor") (rev "1") (comment 1 "Spark detection envelope circuit, from Sensor.kicad_sch ENVELOPE path"))',
+        '(title_block (title "spark-sensor") (rev "1.1") (comment 1 "Spark detection envelope circuit, from Sensor.kicad_sch ENVELOPE path"))',
         "(lib_symbols\n" + "\n".join(LIBS[k] for k in sorted(LIBS)) + "\n)"]
 body += [f"(junction (at {x} {y}) (diameter 0) (color 0 0 0 0) (uuid {q(uid(f'j{x},{y}'))}))" for x, y in junctions]
 body += [f"(wire (pts (xy {a[0]} {a[1]}) (xy {b[0]} {b[1]})) (stroke (width 0) (type default)) "

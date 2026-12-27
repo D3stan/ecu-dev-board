@@ -2,8 +2,8 @@
 	(version "E")
 	(design
 		(source "/Users/puddu/Documents/GitHub/ecu-dev-board/pcb/spark-sensor/spark-sensor.kicad_sch")
-		(date "2026-11-28T20:21:29")
-		(tool "Eeschema 10.0.8")
+		(date "2026-12-27T23:59:05")
+		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
 			(name "/")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "spark-sensor")
 				(company)
-				(rev "1")
+				(rev "1.1")
 				(date)
 				(source "spark-sensor.kicad_sch")
 				(comment
@@ -886,6 +886,66 @@
 			)
 		)
 		(comp
+			(ref "R6")
+			(value "47R")
+			(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder")
+			(fields
+				(field
+					(name "Fit") "fit in variant C only")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Fit")
+				(value "fit in variant C only")
+			)
+			(property
+				(name "Sheetname")
+				(value "spark-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "spark-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "46719c0f-f7b9-5bbd-b405-a22796c308b9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "TP1")
 			(value "TestPoint")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical")
@@ -1335,6 +1395,11 @@
 				(pin "2")
 				(pintype "passive")
 			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "3")
@@ -1420,6 +1485,11 @@
 			)
 			(node
 				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
 				(pin "2")
 				(pintype "passive")
 			)

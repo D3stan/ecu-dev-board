@@ -4,7 +4,8 @@
 set -eu
 cd "$(dirname "$0")"
 OUT=production
-rm -rf "$OUT"
+# only what this script makes: jlcpcb-variant-* are kept by hand
+rm -rf "$OUT/gerbers" "$OUT/spark-sensor-gerbers.zip"
 mkdir -p "$OUT/gerbers"
 
 kicad-cli pcb export gerbers --check-zones -o "$OUT/gerbers/" \
@@ -16,12 +17,12 @@ kicad-cli pcb export pos --side front --format csv --units mm \
   -o "$OUT/spark-sensor-top-pos.csv" spark-sensor.kicad_pcb
 
 # BOM for the default variant B, columns as pcb/production/bom.csv.
-# Q1, R5 (variant C only) and H1, H2 (plain holes) are left out; see README.
+# Q1, R5, R6 (variant C only) and H1, H2 (plain holes) are left out; see README.
 NET=$(mktemp -t spark-sensor-net)
 kicad-cli sch export netlist -o "$NET" spark-sensor.kicad_sch
 python3 - "$NET" "$OUT/bom-variant-B.csv" <<'EOF'
 import csv, re, sys
-NOT_FITTED_B = {"Q1", "R5", "H1", "H2"}
+NOT_FITTED_B = {"Q1", "R5", "R6", "H1", "H2"}
 text = re.sub(r"\s+", " ", open(sys.argv[1], encoding="utf-8").read())
 parts = re.findall(r'\(comp \(ref "([^"]+)"\) \(value "([^"]*)"\) \(footprint "([^"]*)"\)', text)
 assert {r for r, _, _ in parts} >= NOT_FITTED_B, "variant refs changed, update this list"
