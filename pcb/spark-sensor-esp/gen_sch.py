@@ -77,7 +77,7 @@ def load(lib, name):
         r"\((in_pos_files|duplicate_pin_numbers_are_jumpers|show_name|do_not_autoplace)( (yes|no))?\)", "", b)
 
 
-for s in ("Device:R", "Device:C", "Device:LED", "Diode:1N4148W", "Transistor_BJT:MMBT3904", "Switch:SW_Push",
+for s in ("Device:R", "Device:C", "Device:LED", "Diode:1N4148WS", "Transistor_BJT:MMBT3904", "Switch:SW_Push",
           "74xGxx:74LVC1G17", "Regulator_Linear:TLV1117-33", "RF_Module:ESP32-S3-MINI-1",
           "Connector:USB_C_Receptacle_USB2.0_16P", "Connector:Screw_Terminal_01x02", "Connector:TestPoint",
           "Connector_Generic:Conn_01x06", "Mechanical:MountingHole",
@@ -99,7 +99,7 @@ def names(lib_id):
 
 
 # Pinouts checked against the data sheets of the parts that are ordered.
-assert names("Diode:1N4148W")["1"] == "K"
+assert names("Diode:1N4148WS") == {"1": "K", "2": "A"}
 assert names("Transistor_BJT:MMBT3904") == {"1": "B", "2": "E", "3": "C"}
 assert names("Regulator_Linear:TLV1117-33") == {"1": "GND", "2": "VO", "3": "VI"}
 assert names("Device:LED") == {"1": "K", "2": "A"}
@@ -222,7 +222,7 @@ R0805 = "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
-ROW6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+ROW6 = "spark-sensor-esp:Row_1x06_P2.54mm"
 
 
 def R(ref, value, lcsc, x, y, rot=0, fp=R0603, **kw):
@@ -237,7 +237,7 @@ def Cap(ref, value, lcsc, x, y, fp=C0603, **kw):
 # ---------------------------------------------------------------- 1. power: USB-C, regulator
 note("POWER: 5 V from a USB power bank, never from the motorcycle", 22.86, 20.32, 1.524)
 place("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "TYPE-C-31-M-12", 43.18, 55.88, lcsc="C165948",
-      fp="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", fields="above", dx=20.32)
+      fp="spark-sensor-esp:USB_C_TYPE-C-31-M-12", fields="above", dx=20.32)
 wire(P("J2", "A4"), (63.5, P("J2", "A4")[1]), (63.5, 30.48), (104.14, 30.48))
 R("R8", "5.1k", "C23186", 83.82, 45.72, 90, fields="above")
 R("R9", "5.1k", "C23186", 83.82, 48.26, 90)
@@ -270,7 +270,7 @@ wire((53.34, 81.28), (P("J2", "A1")[0], 81.28))
 # ---------------------------------------------------------------- 2. module
 note("ESP32-S3-MINI-1-N8, pins as the road-dyno firmware's defaults", 152.4, 20.32, 1.524)
 place("U1", "RF_Module:ESP32-S3-MINI-1", "ESP32-S3-MINI-1-N8", 190.5, 72.39, lcsc="C2913206",
-      fp="RF_Module:ESP32-S2-MINI-1", fields="below", dx=33.02, dy=17.78)
+      fp="spark-sensor-esp:ESP32-S3-MINI-1", fields="below", dx=33.02, dy=17.78)
 power("GND", *P("U1", "1"))
 wire(P("U1", "3"), (190.5, 29.21), (213.36, 29.21))
 power("+3V3", 190.5, 29.21)
@@ -296,7 +296,7 @@ for pin, name in names("RF_Module:ESP32-S3-MINI-1").items():
 YE, YC = 160.02, 144.78      # emitter row, collector row
 note("SPARK INPUT: edge at about -58 V at 25 C (simulated); R4 sets it, table in README.md", 22.86, 120.65, 1.524)
 place("J1", "Connector:Screw_Terminal_01x02", "SPARK", 30.48, YE, mirror="y",
-      fp="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      fp="spark-sensor-esp:Terminal_1x02_P5.08mm",
       fields="above", dx=3.81, dy=-2.54)
 wire(P("J1", "2"), (38.1, P("J1", "2")[1]), (38.1, 167.64))
 power("GND", 38.1, 167.64)
@@ -310,7 +310,7 @@ wire(P("R2", "2"), P("R3", "1"))
 label_stub("HV2", 83.82, YE)
 R("R4", "150R", "C17471", 105.41, YE + 3.81, fp=R0805)
 power("GND", *P("R4", "2"))
-place("D1", "Diode:1N4148W", "1N4148W", 118.11, YE + 3.81, rot=90, lcsc="C81598", fp="Diode_SMD:D_SOD-123")
+place("D1", "Diode:1N4148WS", "1N4148WS", 118.11, YE + 3.81, rot=90, lcsc="C2128", fp="Diode_SMD:D_SOD-323")
 power("GND", *P("D1", "1"))
 place("Q1", "Transistor_BJT:MMBT3904", "MMBT3904", 132.08, YE - 7.62, lcsc="C20526",
       fp="Package_TO_SOT_SMD:SOT-23", dx=5.08)
@@ -345,7 +345,7 @@ note("ROWS, 2.54 mm pitch", 245.11, 20.32, 1.524)
 place("J3", "Connector_Generic:Conn_01x06", "FLASH", 269.24, 38.1, fp=ROW6, fields="right", dx=3.81)
 place("J4", "Connector_Generic:Conn_01x06", "WIRES", 269.24, 63.5, fp=ROW6, fields="right", dx=3.81)
 for ref, order in (("J3", ("+3V3", "GND", "TX", "RX", "IO0", "EN")),
-                   ("J4", ("LED_EXT", "GND", "BTN_EXT", "GND", "WHEEL_EXT", "+3V3"))):
+                   ("J4", ("LED_EXT", "GND", "WHEEL_EXT", "+3V3", "BTN_EXT", "GND"))):
     for i, net in enumerate(order, 1):
         x, y = P(ref, str(i))
         if net in ("+3V3", "GND"):
@@ -353,10 +353,6 @@ for ref, order in (("J3", ("+3V3", "GND", "TX", "RX", "IO0", "EN")),
             power(net, x - 5.08, y, rot=90 if net == "+3V3" else 270)
         else:
             label_at(net, (x, y), -10.16)
-R("R12", "10k", "C25804", 240.03, 38.1)
-power("+3V3", *P("R12", "1"))
-wire(P("R12", "2"), (240.03, 45.72))
-glabel("IO0", 240.03, 45.72, 180)
 
 note("BUTTON, LED, WHEEL SENSOR", 210.82, 81.28, 1.524)
 YB, YL, YW = 96.52, 115.57, 125.73
@@ -366,29 +362,28 @@ place("SW1", "Switch:SW_Push", "TS-1088", 226.06, YB + 5.08, rot=90, lcsc="C7204
 R("R11", "1k", "C21190", 236.22, YB, 90, fields="above")
 wire((222.25, YB), P("SW1", "2"), P("R11", "1"))
 power("GND", *P("SW1", "1"))
-R("R13", "10k", "C25804", 247.65, YB - 3.81)
-power("+3V3", *P("R13", "1"))
-Cap("C8", "100n", "C14663", 256.54, YB + 3.81)
-wire(P("R11", "2"), P("R13", "2"), P("C8", "1"), (264.16, YB))
-glabel("BTN", 264.16, YB, 0, "output")
+Cap("C8", "100n", "C14663", 247.65, YB + 3.81)
+wire(P("R11", "2"), P("C8", "1"), (256.54, YB))
+glabel("BTN", 256.54, YB, 0, "output")
+note("The pull-ups of BTN, WHEEL and IO0 are inside the ESP32-S3", 210.82, 85.09)
 
 glabel("LED", 217.17, YL, 180, "input")
-R("R15", "47R", "C23182", 229.87, YL, 90)
+R("R13", "47R", "C23182", 229.87, YL, 90)
 place("LED1", "Device:LED", "KT-0805G green", 242.57, YL, rot=180, lcsc="C2297",
       fp="LED_SMD:LED_0805_2012Metric", fields="below", dx=3.81)
-wire((217.17, YL), (220.98, YL), P("R15", "1"))
-wire(P("R15", "2"), P("LED1", "2"))
+wire((217.17, YL), (220.98, YL), P("R13", "1"))
+wire(P("R13", "2"), P("LED1", "2"))
 label_stub("LED_A", 236.22, YL, up=3.81, angle=180)
 wire(P("LED1", "1"), (250.19, YL))
 power("GND", 250.19, YL)
-R("R16", "120R", "C22787", 229.87, YL + 10.16, 90)
-wire((220.98, YL), (220.98, YL + 10.16), P("R16", "1"))
-wire(P("R16", "2"), (236.22, YL + 10.16))
+R("R14", "120R", "C22787", 229.87, YL + 10.16, 90)
+wire((220.98, YL), (220.98, YL + 10.16), P("R14", "1"))
+wire(P("R14", "2"), (236.22, YL + 10.16))
 glabel("LED_EXT", 236.22, YL + 10.16)
 glabel("WHEEL_EXT", 256.54, YW + 10.16, 180)
-R("R14", "1k", "C21190", 264.16, YW + 10.16, 90)
-wire((256.54, YW + 10.16), P("R14", "1"))
-wire(P("R14", "2"), (271.78, YW + 10.16))
+R("R12", "1k", "C21190", 264.16, YW + 10.16, 90)
+wire((256.54, YW + 10.16), P("R12", "1"))
+wire(P("R12", "2"), (271.78, YW + 10.16))
 glabel("WHEEL", 271.78, YW + 10.16, 0, "output")
 
 for i, x in ((1, 256.54), (2, 269.24)):
@@ -434,10 +429,12 @@ segs, junctions = split_and_junctions()
 def sym_text(s):
     rot_field = 90 if s["rot"] in (90, 270) else 0
     lib = LIBS[s["lib"]]
-    flags = {k: re.search(rf"\({k} (yes|no)\)", lib) for k in ("in_bom", "on_board")}
+    flags = {k: (re.findall(rf"\({k} (yes|no)\)", lib) or ["yes"])[0] for k in ("in_bom", "on_board")}
+    if s["ref"] == "TP1":
+        flags["in_bom"] = "no"      # only copper, as its footprint says
     out = [f'(symbol (lib_id {q(s["lib"])}) (at {s["x"]} {s["y"]} {s["rot"]})'
            + (f' (mirror {s["mirror"]})' if s["mirror"] else "") + " (unit 1) (exclude_from_sim no)"
-           + "".join(f" ({k} {m.group(1) if m else 'yes'})" for k, m in flags.items())
+           + "".join(f" ({k} {v})" for k, v in flags.items())
            + f' (dnp no) (uuid {q(uid("sym" + s["ref"]))})']
     for k, v, x, y, hide in s["props"]:
         out.append(f'(property {q(k)} {q(v)} (at {x} {y} {rot_field}) '

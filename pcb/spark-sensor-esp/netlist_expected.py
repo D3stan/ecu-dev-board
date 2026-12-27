@@ -24,9 +24,9 @@ NETS = {
     "SPARK_N": pins("R7.2 TP1.1 U1.8"),
     # power
     "VBUS": pins("J2.A4 J2.A9 J2.B4 J2.B9 C3.1 U2.3"),
-    "+3V3": pins("U2.2 C4.1 C5.1 C6.1 C2.1 U1.3 U3.5 R6.1 R10.1 R12.1 R13.1 J3.1 J4.6"),
+    "+3V3": pins("U2.2 C4.1 C5.1 C6.1 C2.1 U1.3 U3.5 R6.1 R10.1 J3.1 J4.4"),
     "GND": pins("J1.2 J2.A1 J2.A12 J2.B1 J2.B12 J2.SH R8.2 R9.2 C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 "
-                "R4.2 D1.1 Q1.1 U2.1 U3.3 SW1.1 LED1.1 J3.2 J4.2 J4.4 " + " ".join(f"U1.{n}" for n in U1_GND)),
+                "R4.2 D1.1 Q1.1 U2.1 U3.3 SW1.1 LED1.1 J3.2 J4.2 J4.6 " + " ".join(f"U1.{n}" for n in U1_GND)),
     # USB
     "Net-(J2-CC1)": pins("J2.A5 R8.1"),
     "Net-(J2-CC2)": pins("J2.B5 R9.1"),
@@ -35,16 +35,16 @@ NETS = {
     # flashing row, in the order of requirement B4: 3V3, GND, TX, RX, IO0, EN
     "TX": pins("U1.39 J3.3"),
     "RX": pins("U1.40 J3.4"),
-    "IO0": pins("U1.4 R12.2 J3.5"),
+    "IO0": pins("U1.4 J3.5"),
     "EN": pins("U1.45 R10.2 C7.1 J3.6"),
     # button GPIO5, LED GPIO6, wheel sensor GPIO7
-    "BTN_EXT": pins("J4.3 SW1.2 R11.1"),
-    "BTN": pins("R11.2 R13.2 C8.1 U1.9"),
-    "LED": pins("U1.10 R15.1 R16.1"),
-    "LED_A": pins("R15.2 LED1.2"),
-    "LED_EXT": pins("R16.2 J4.1"),
-    "WHEEL_EXT": pins("J4.5 R14.1"),
-    "WHEEL": pins("R14.2 U1.11"),
+    "BTN_EXT": pins("J4.5 SW1.2 R11.1"),
+    "BTN": pins("R11.2 C8.1 U1.9"),
+    "LED": pins("U1.10 R13.1 R14.1"),
+    "LED_A": pins("R13.2 LED1.2"),
+    "LED_EXT": pins("R14.2 J4.1"),
+    "WHEEL_EXT": pins("J4.3 R12.1"),
+    "WHEEL": pins("R12.2 U1.11"),
 }
 # pins that must stay open: 30 of the module (strapping pins IO3, IO45, IO46 among them), SBU, NC of U3
 OPEN = {("U1", str(n)) for n in range(1, 66) if n not in U1_GND + U1_USED} | pins("J2.A8 J2.B8 U3.1")
@@ -53,16 +53,16 @@ R0805 = "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
-ROW6 = "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+ROW6 = "spark-sensor-esp:Row_1x06_P2.54mm"
 
 # ref -> (value, footprint, LCSC number or "" for parts JLCPCB does not place)
 PARTS = {
-    "U1": ("ESP32-S3-MINI-1-N8", "RF_Module:ESP32-S2-MINI-1", "C2913206"),
+    "U1": ("ESP32-S3-MINI-1-N8", "spark-sensor-esp:ESP32-S3-MINI-1", "C2913206"),
     "U2": ("TLV1117LV33", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "C15578"),
     "U3": ("74LVC1G17", "Package_TO_SOT_SMD:SOT-23-5", "C151394"),
-    "J2": ("TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948"),
+    "J2": ("TYPE-C-31-M-12", "spark-sensor-esp:USB_C_TYPE-C-31-M-12", "C165948"),
     "Q1": ("MMBT3904", "Package_TO_SOT_SMD:SOT-23", "C20526"),
-    "D1": ("1N4148W", "Diode_SMD:D_SOD-123", "C81598"),
+    "D1": ("1N4148WS", "Diode_SMD:D_SOD-323", "C2128"),
     "R1": ("3.0k", R0805, "C17661"),
     "R2": ("3.0k", R0805, "C17661"),
     "R3": ("3.0k", R0805, "C17661"),
@@ -74,11 +74,9 @@ PARTS = {
     "R9": ("5.1k", R0603, "C23186"),
     "R10": ("10k", R0603, "C25804"),
     "R11": ("1k", R0603, "C21190"),
-    "R12": ("10k", R0603, "C25804"),
-    "R13": ("10k", R0603, "C25804"),
-    "R14": ("1k", R0603, "C21190"),
-    "R15": ("47R", R0603, "C23182"),
-    "R16": ("120R", R0603, "C22787"),
+    "R12": ("1k", R0603, "C21190"),
+    "R13": ("47R", R0603, "C23182"),
+    "R14": ("120R", R0603, "C22787"),
     "C1": ("2.2n C0G", C0805, "C28260"),
     "C2": ("100n", C0603, "C14663"),
     "C3": ("10u", C0603, "C96446"),
@@ -89,7 +87,7 @@ PARTS = {
     "C8": ("100n", C0603, "C14663"),
     "SW1": ("TS-1088", "Button_Switch_SMD:SW_SPST_TS-1088-xR020", "C720477"),
     "LED1": ("KT-0805G green", "LED_SMD:LED_0805_2012Metric", "C2297"),
-    "J1": ("SPARK", "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", ""),
+    "J1": ("SPARK", "spark-sensor-esp:Terminal_1x02_P5.08mm", ""),
     "J3": ("FLASH", ROW6, ""),
     "J4": ("WIRES", ROW6, ""),
     "TP1": ("SPARK_N", "TestPoint:TestPoint_Pad_D1.5mm", ""),

@@ -2039,7 +2039,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:1N4148W"
+		(symbol "Diode:1N4148WS"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2061,7 +2061,7 @@
 					)
 				)
 			)
-			(property "Value" "1N4148W"
+			(property "Value" "1N4148WS"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2071,7 +2071,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SOD-123"
+			(property "Footprint" "Diode_SMD:D_SOD-323"
 				(at 0 -4.445 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2082,7 +2082,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
+			(property "Datasheet" "https://www.vishay.com/docs/85751/1n4148ws.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2093,7 +2093,7 @@
 					)
 				)
 			)
-			(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
+			(property "Description" "75V 0.15A Fast switching Diode, SOD-323"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2137,7 +2137,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "D*SOD?123*"
+			(property "ki_fp_filters" "D*SOD?323*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2148,7 +2148,7 @@
 					)
 				)
 			)
-			(symbol "1N4148W_0_1"
+			(symbol "1N4148WS_0_1"
 				(polyline
 					(pts
 						(xy -1.27 1.27) (xy -1.27 -1.27)
@@ -2186,7 +2186,7 @@
 					)
 				)
 			)
-			(symbol "1N4148W_1_1"
+			(symbol "1N4148WS_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -4756,6 +4756,17 @@
 		)
 		(uuid "b76f0fb1-56a7-5075-a6a1-c5eda2f86bfa")
 	)
+	(text "The pull-ups of BTN, WHEEL and IO0 are inside the ESP32-S3"
+		(exclude_from_sim no)
+		(at 210.82 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f3daa1e3-a8a1-5f84-be92-561db425f624")
+	)
 	(junction
 		(at 185.42 129.54)
 		(diameter 0)
@@ -4875,12 +4886,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9c73fa3b-f701-5860-925a-754c440fe670")
-	)
-	(junction
-		(at 256.54 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a592c848-6279-5a38-a168-57dcb5462bc6")
 	)
 	(junction
 		(at 220.98 115.57)
@@ -5736,16 +5741,6 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 96.52) (xy 264.16 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a8ccb8a-7e80-59c2-8e1a-7a19a6e68519")
-	)
-	(wire
-		(pts
 			(xy 220.98 125.73) (xy 226.06 125.73)
 		)
 		(stroke
@@ -5763,16 +5758,6 @@
 			(type default)
 		)
 		(uuid "9f37643d-0d37-5c06-b98f-f736173de940")
-	)
-	(wire
-		(pts
-			(xy 240.03 41.91) (xy 240.03 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a66977bf-1c51-5537-a831-e93608f7be9d")
 	)
 	(wire
 		(pts
@@ -6162,30 +6147,6 @@
 			)
 		)
 	)
-	(global_label "WHEEL_EXT"
-		(shape passive)
-		(at 254 68.58 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "199b0227-86c6-585c-8f68-ae3867f58336")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "SPARK_N"
 		(shape input)
 		(at 170.18 62.23 180)
@@ -6415,6 +6376,30 @@
 		(uuid "4905ed10-3d6c-598c-bb86-0e9f5b62fcbe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 236.22 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "BTN_EXT"
+		(shape passive)
+		(at 254 68.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4984203e-961e-5a4d-b9e0-e3d129435566")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6666,9 +6651,9 @@
 			)
 		)
 	)
-	(global_label "IO0"
+	(global_label "WHEEL_EXT"
 		(shape passive)
-		(at 240.03 45.72 180)
+		(at 254 63.5 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6676,9 +6661,9 @@
 			)
 			(justify right)
 		)
-		(uuid "a2ef807a-9c71-5cb0-ab47-411c03a30fe8")
+		(uuid "a101670b-2743-5e5b-a18f-b3124ff4bb1f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 240.03 45.72 0)
+			(at 254 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6692,7 +6677,7 @@
 	)
 	(global_label "BTN"
 		(shape output)
-		(at 264.16 96.52 0)
+		(at 256.54 96.52 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6700,9 +6685,9 @@
 			)
 			(justify left)
 		)
-		(uuid "a61cc953-a275-542c-9cef-7f1e7a2ebad5")
+		(uuid "acea5330-0bff-59e8-9944-e58f026732ef")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 264.16 96.52 0)
+			(at 256.54 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6919,30 +6904,6 @@
 		(uuid "eefbfcec-1bcf-5a9a-8b17-1c76e108236c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 254 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "BTN_EXT"
-		(shape passive)
-		(at 254 63.5 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f7c52ec7-d31a-5d9b-b542-321523273210")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7353,8 +7314,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 259.08 66.04 270)
+		(lib_id "power:+3V3")
+		(at 259.08 66.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7374,8 +7335,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 253.59 66.04 90)
+		(property "Value" "+3V3"
+			(at 253.03 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8339,7 +8300,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 256.54 100.33 0)
+		(at 247.65 100.33 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8349,7 +8310,7 @@
 		(dnp no)
 		(uuid "514d8ddf-63f5-57e4-9352-e52c83296e53")
 		(property "Reference" "C8"
-			(at 261.32 99.3775 0)
+			(at 252.43 99.3775 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8359,7 +8320,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 261.32 101.2825 0)
+			(at 252.43 101.2825 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8369,7 +8330,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 256.54 100.33 0)
+			(at 247.65 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8380,7 +8341,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 256.54 100.33 0)
+			(at 247.65 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8391,7 +8352,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 256.54 100.33 0)
+			(at 247.65 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8402,7 +8363,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 256.54 100.33 0)
+			(at 247.65 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8548,7 +8509,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+		(property "Footprint" "spark-sensor-esp:USB_C_TYPE-C-31-M-12"
 			(at 43.18 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8724,83 +8685,6 @@
 			(project "spark-sensor-esp"
 				(path "/aa72dd60-e633-5751-905e-bfa99b17b07b"
 					(reference "#PWR024")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 256.54 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "63878e6f-9350-5e75-b8e7-8fc53368270b")
-		(property "Reference" "#PWR033"
-			(at 256.54 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 256.54 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 256.54 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 256.54 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 256.54 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "87f293c6-0bb4-5cc3-8e89-cc8d08069675")
-		)
-		(instances
-			(project "spark-sensor-esp"
-				(path "/aa72dd60-e633-5751-905e-bfa99b17b07b"
-					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -9400,85 +9284,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 250.19 115.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7ed0eb29-0384-51bc-9336-126ca18a2ba1")
-		(property "Reference" "#PWR034"
-			(at 250.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 250.19 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 250.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 250.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 250.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "46630f27-217f-543f-a306-d1aab2012c92")
-		)
-		(instances
-			(project "spark-sensor-esp"
-				(path "/aa72dd60-e633-5751-905e-bfa99b17b07b"
-					(reference "#PWR034")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
-		(at 247.65 92.71 0)
+		(at 229.87 115.57 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9488,7 +9295,7 @@
 		(dnp no)
 		(uuid "803aea35-98dc-5124-8004-083ed586d08c")
 		(property "Reference" "R13"
-			(at 251.87 91.7575 0)
+			(at 229.87 118.11 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9497,8 +9304,8 @@
 				)
 			)
 		)
-		(property "Value" "10k"
-			(at 251.87 93.6625 0)
+		(property "Value" "47R"
+			(at 229.87 120.015 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9508,7 +9315,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 247.65 92.71 0)
+			(at 229.87 115.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9519,7 +9326,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 247.65 92.71 0)
+			(at 229.87 115.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9530,7 +9337,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 247.65 92.71 0)
+			(at 229.87 115.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9540,8 +9347,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
-			(at 247.65 92.71 0)
+		(property "LCSC" "C23182"
+			(at 229.87 115.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9658,7 +9465,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 264.16 135.89 90)
+		(at 229.87 125.73 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9668,7 +9475,7 @@
 		(dnp no)
 		(uuid "84a312da-898d-50d0-b121-5229d0a4a8ea")
 		(property "Reference" "R14"
-			(at 264.16 138.43 90)
+			(at 229.87 128.27 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9677,8 +9484,8 @@
 				)
 			)
 		)
-		(property "Value" "1k"
-			(at 264.16 140.335 90)
+		(property "Value" "120R"
+			(at 229.87 130.175 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9688,7 +9495,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 264.16 135.89 90)
+			(at 229.87 125.73 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9699,7 +9506,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 135.89 90)
+			(at 229.87 125.73 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9710,7 +9517,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 135.89 90)
+			(at 229.87 125.73 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9720,8 +9527,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
-			(at 264.16 135.89 90)
+		(property "LCSC" "C22787"
+			(at 229.87 125.73 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9747,7 +9554,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Diode:1N4148W")
+		(lib_id "Diode:1N4148WS")
 		(at 118.11 163.83 90)
 		(unit 1)
 		(body_style 1)
@@ -9758,7 +9565,7 @@
 		(dnp no)
 		(uuid "896d9065-b39c-547e-8096-982c3c6fd046")
 		(property "Reference" "D1"
-			(at 124.57 162.8775 90)
+			(at 125.13 162.8775 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9767,8 +9574,8 @@
 				)
 			)
 		)
-		(property "Value" "1N4148W"
-			(at 124.57 164.7825 90)
+		(property "Value" "1N4148WS"
+			(at 125.13 164.7825 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9777,7 +9584,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "Diode_SMD:D_SOD-323"
 			(at 118.11 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -9810,7 +9617,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C81598"
+		(property "LCSC" "C2128"
 			(at 118.11 163.83 90)
 			(hide yes)
 			(show_name no)
@@ -10005,7 +9812,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 240.03 38.1 0)
+		(at 264.16 135.89 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10015,7 +9822,7 @@
 		(dnp no)
 		(uuid "8fc366e5-520e-5fe9-a0f8-86c907f05f03")
 		(property "Reference" "R12"
-			(at 244.25 37.1475 0)
+			(at 264.16 138.43 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10024,8 +9831,8 @@
 				)
 			)
 		)
-		(property "Value" "10k"
-			(at 244.25 39.0525 0)
+		(property "Value" "1k"
+			(at 264.16 140.335 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10035,7 +9842,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 240.03 38.1 0)
+			(at 264.16 135.89 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10046,7 +9853,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 240.03 38.1 0)
+			(at 264.16 135.89 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10057,7 +9864,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 240.03 38.1 0)
+			(at 264.16 135.89 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10067,8 +9874,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
-			(at 240.03 38.1 0)
+		(property "LCSC" "C21190"
+			(at 264.16 135.89 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10094,8 +9901,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 259.08 71.12 90)
+		(lib_id "power:GND")
+		(at 259.08 71.12 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10115,8 +9922,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 253.03 71.12 90)
+		(property "Value" "GND"
+			(at 253.59 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10278,7 +10085,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "spark-sensor-esp:Row_1x06_P2.54mm"
 			(at 269.24 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -10416,8 +10223,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 247.65 88.9 0)
+		(lib_id "power:GND")
+		(at 250.19 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10427,7 +10234,7 @@
 		(dnp no)
 		(uuid "9b778baf-ec5b-58b7-aa6e-d2c265adfb03")
 		(property "Reference" "#PWR032"
-			(at 247.65 88.9 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10437,8 +10244,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 247.65 85.344 0)
+		(property "Value" "GND"
+			(at 250.19 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10448,7 +10255,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 247.65 88.9 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10459,7 +10266,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 247.65 88.9 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10470,7 +10277,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 247.65 88.9 0)
+			(at 250.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10494,7 +10301,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 226.06 106.68 0)
+		(at 247.65 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10504,7 +10311,7 @@
 		(dnp no)
 		(uuid "9eb33aae-71aa-57ee-b1b2-53fae6888b1e")
 		(property "Reference" "#PWR031"
-			(at 226.06 106.68 0)
+			(at 247.65 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10515,7 +10322,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 226.06 110.49 0)
+			(at 247.65 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10525,7 +10332,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 226.06 106.68 0)
+			(at 247.65 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10536,7 +10343,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 106.68 0)
+			(at 247.65 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10547,7 +10354,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 226.06 106.68 0)
+			(at 247.65 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11124,7 +10931,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "spark-sensor-esp:Terminal_1x02_P5.08mm"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -11597,98 +11404,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 229.87 115.57 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cabf5335-f4e0-50b7-b520-e526afb501fd")
-		(property "Reference" "R15"
-			(at 229.87 118.11 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "47R"
-			(at 229.87 120.015 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 229.87 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 229.87 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23182"
-			(at 229.87 115.57 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "58efc204-45ed-577f-991f-0b9bd0a59012")
-		)
-		(pin "2"
-			(uuid "63f3b81b-54e2-54a9-9dd8-7221936b204f")
-		)
-		(instances
-			(project "spark-sensor-esp"
-				(path "/aa72dd60-e633-5751-905e-bfa99b17b07b"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 240.03 34.29 0)
+		(lib_id "power:GND")
+		(at 226.06 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11698,7 +11415,7 @@
 		(dnp no)
 		(uuid "cb6fd202-e241-53e4-9734-fd9053037159")
 		(property "Reference" "#PWR030"
-			(at 240.03 34.29 0)
+			(at 226.06 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11708,8 +11425,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 240.03 30.734 0)
+		(property "Value" "GND"
+			(at 226.06 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11719,7 +11436,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 240.03 34.29 0)
+			(at 226.06 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11730,7 +11447,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 240.03 34.29 0)
+			(at 226.06 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11741,7 +11458,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 240.03 34.29 0)
+			(at 226.06 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11923,7 +11640,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -12024,7 +11741,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-S2-MINI-1"
+		(property "Footprint" "spark-sensor-esp:ESP32-S3-MINI-1"
 			(at 190.5 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -12916,96 +12633,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 229.87 125.73 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "efaba7dc-306f-52d5-8cc9-b8f043eaa263")
-		(property "Reference" "R16"
-			(at 229.87 128.27 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "120R"
-			(at 229.87 130.175 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 229.87 125.73 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 125.73 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 229.87 125.73 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22787"
-			(at 229.87 125.73 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c860c574-c994-5c14-a99d-81e9755806f4")
-		)
-		(pin "2"
-			(uuid "cb5e0ea1-de3f-51a3-9563-c6a5a5609075")
-		)
-		(instances
-			(project "spark-sensor-esp"
-				(path "/aa72dd60-e633-5751-905e-bfa99b17b07b"
-					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 74.93 160.02 90)
 		(unit 1)
 		(body_style 1)
@@ -13125,7 +12752,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "spark-sensor-esp:Row_1x06_P2.54mm"
 			(at 269.24 63.5 0)
 			(hide yes)
 			(show_name no)

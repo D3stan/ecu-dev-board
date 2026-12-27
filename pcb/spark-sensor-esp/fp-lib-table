@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "spark-sensor-esp")(type "KiCad")(uri "${KIPRJMOD}/spark-sensor-esp.pretty")(options "")(descr "Trimmed copies of KiCad footprints, see gen_footprints.py"))
+)
