@@ -185,7 +185,8 @@ Trigger: CH1 falling edge at −1.72 V.
   the other. *(This replaces the December advice to use OUT.)*
 * **Put 1 kΩ in series between OUT_N and the ESP32 pin.** The board has no
   resistor there, and even the normal −0.8 V is below what the pin allows.
-* **Firmware:** after each falling edge, ignore further edges for about 10 ms,
+* *(Replaced by section 8: with 47 Ω a 1 ms rule is enough.)*
+  **Firmware:** after each falling edge, ignore further edges for about 10 ms,
   to skip the burst that ends about 9.5 ms after the spark. This limits
   counting to about 100 sparks/s. The 1–2 ms lockout suggested in December is
   too short for OUT_N.
@@ -203,6 +204,9 @@ Trigger: CH1 falling edge at −1.72 V.
 
 ## 7. Not checked yet
 
+*Section 8, later the same day, settles the points about the ESP32, the edge
+count, the burst with 3.3 V on, and the 1 kΩ.*
+
 * **Not tested on the motorcycle.** The bench uses a DC CDI fired by the
   generator. The bike's CDI may differ in how it recharges, so the burst timing
   and the 10 ms lockout may not carry over.
@@ -218,3 +222,30 @@ Trigger: CH1 falling edge at −1.72 V.
 * The 1 kΩ series resistor on OUT_N has not been tried.
 * Nothing above 40 sparks/s has been tested.
 * Variants A and B have not been built.
+
+## 8. With an ESP32 connected, and 47 Ω added (27 Dec 2026)
+
+Variant C board, OUT_N through 1 kΩ to GPIO5 of an ESP32-S3 (WEMOS S3 MINI),
+falling edge, same DC CDI with the generator at 25 Hz. The firmware stores the
+time of every edge.
+
+| | Without the 47 Ω | With the 47 Ω |
+|---|---|---|
+| Speed shown | 160,000 rpm | 4,290 rpm; **1,498 rpm** once edges less than 1 ms apart count as one spark |
+| Edges at the spark | 1 to 4 within 0.13 ms | the same: 25 sparks and about 50 extra edges per second |
+| Edges of the burst | about 100, from 8.2 ms after the spark, for 2.3 ms | none |
+
+* The burst reaches −20 to −25 V at the coil tap on the scope. The spikes are so
+  narrow that the real peaks may be deeper.
+* **The change:** a through-hole 47 Ω resistor across the empty D3 pads (DET_A to
+  GND). It takes most of the input current, so Q1 only turns on below about
+  −60 V. That level is calculated, not measured.
+* **A longer lockout does not solve it.** On the recorded edges, 10 ms still gave
+  5,986 rpm, because the burst ends 10.5 ms after the spark. 12 ms gave 1,498 but
+  cannot count above 5,000 rpm.
+* In v1.1 this resistor is R6.
+
+Still open: the motorcycle, the real trigger level, and speeds above 25 Hz with
+the ESP32. Once the CDI gave no spark for about 10 s after switching on. A
+similar gap of 6.6 s was recorded before the resistor was fitted, so the resistor
+is unlikely to be the cause.

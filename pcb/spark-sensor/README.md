@@ -1,4 +1,4 @@
-# spark-sensor v1
+# spark-sensor v1.1
 
 Small breakout of the spark-detection envelope circuit from `../Sensor.kicad_sch`
 (ENVELOPE path, without the 74HC14). It takes a wire tap on the primary of a CDI
@@ -10,9 +10,16 @@ Circuit and design reasons: `../spark-sensor-plan.md`.
 
 **Bench-tested twice (variant C, DC CDI, 14 and 27 Dec 2026): see
 `BENCH-TEST.md`.** With a shared ground, use OUT_N: it drops for about 21 µs at
-each spark, followed by a burst about 7 ms later that firmware must ignore. OUT
-reached 3.9 V in the first test but only 1 V in the second. Not yet tested on
-the motorcycle.
+each spark. OUT reached 3.9 V in the first test but only 1 V in the second. Not
+yet tested on the motorcycle.
+
+**New in v1.1: R6, 47 Ω from DET_A to GND (variant C).** Without it the board
+also saw a burst of small spikes from the CDI, 7 to 10 ms after each spark. An
+ESP32 counted those as 160,000 rpm. A 47 Ω resistor soldered by hand on a v1
+board, across the empty D3 pads, removed the burst: 1,498 rpm at 25 Hz. v1.1 is
+that board with the resistor in its own place. Nothing else changed, and the
+outline, holes and connectors are the same. **v1.1 itself has not been built.**
+v1 as it was built and tested is commit `e0b3aee`.
 
 ## Pinout
 
@@ -41,14 +48,36 @@ One PCB, the fitted parts pick the variant. Default build is **B**.
 | D3 1N4148W | no | fit | no |
 | Q1 MMBT3904 | no | no | fit |
 | R5 10k | no | no | fit |
+| R6 47R (new in v1.1) | no | no | fit |
 | Output used | OUT | OUT | OUT_N (OUT unused) |
 
 All other parts (J1, J2, D1, D2, C1, C2, R3, R4, TP1) are fitted in every variant.
 
-`production/bom-variant-B.csv` is for variant B only. It leaves out Q1 and R5
-(variant C only) and H1/H2 (plain holes). The position file lists every
-footprint including Q1 and R5; do not place them for B. For A, change R1/R2 and
-drop D3; for C, drop D3 and add Q1 + R5.
+`production/bom-variant-B.csv` is for variant B only. It leaves out Q1, R5 and
+R6 (variant C only) and H1/H2 (plain holes). The position file lists every
+footprint including Q1, R5 and R6; do not place them for B. For A, change R1/R2
+and drop D3; for C, drop D3 and add Q1 + R5 + R6.
+
+**To order variant C at JLCPCB:** `production/spark-sensor-gerbers.zip`, and
+`bom.csv` and `cpl.csv` from `production/jlcpcb-variant-C/`. J1, J2 and TP1 are
+soldered by hand. R6 is LCSC C17714, a Basic part. Check in JLCPCB's preview that
+every part sits on its pads.
+
+### R6 sets the trigger level
+
+The board reacts when SPARK goes below about this voltage. Calculated, not
+measured; the fact that 47 Ω removes the burst was measured.
+
+| R6 | Triggers at about |
+|---|---|
+| none (v1) | −2 V |
+| 220 Ω | −15 V |
+| 100 Ω | −30 V, too close to the burst (−25 V on the scope) |
+| 68 Ω | −44 V |
+| **47 Ω** | **−60 V** |
+
+If a bike gives too few sparks, try 68 Ω. On a v1 board, put the resistor across
+the D3 pads.
 
 ## Wiring and polarity
 
@@ -73,7 +102,10 @@ board GND.
 ## Firmware hint
 
 **OUT_N (variant C):** put 1 kΩ in series with the ESP32 pin, trigger on the
-**falling edge**, then ignore further edges for about 10 ms.
+**falling edge**, and count edges less than 1 ms apart as one spark: one spark
+gives 1 to 4 edges within 0.13 ms. This needs R6. Without R6 a fixed lockout
+does not help: 10 ms is too short for the burst, and 12 ms cannot count above
+5,000 rpm.
 
 **OUT:** C1 (10n) with R3 (470k) decays with a 4.7 ms time constant. Above roughly
 8000 rpm OUT may not fall below the ESP32 low threshold between sparks, so
@@ -98,5 +130,6 @@ kicad-cli pcb drc --refill-zones --save-board --schematic-parity --severity-all 
   --exit-code-violations -o drc.rpt spark-sensor.kicad_pcb
 
 # production files: gerbers, drill + map, top position file, variant-B BOM, zip
+# (production/jlcpcb-variant-* are kept by hand: update them if a part moves)
 ./make_production.sh
 ```
