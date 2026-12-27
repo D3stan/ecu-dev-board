@@ -4,7 +4,7 @@ Everything from the original circuit to the bench tests of a JLCPCB variant C
 board (14 and 27 Dec 2026), with the conclusions. **Current advice: use OUT_N,
 see section 6.** Design reasons are in
 `../spark-sensor-plan.md`, build and pinout in `README.md`. Scope photos are in
-`bench-test/`, and the video is `production/jlcpcb-variant-C/benchtest.mov`.
+`bench-test/`, and the video `benchtest.mov` is kept out of the repository.
 
 ## 1. Where it started
 
@@ -242,7 +242,7 @@ time of every edge.
   −60 V. That level is calculated, not measured.
 * **A longer lockout does not solve it.** On the recorded edges, 10 ms still gave
   5,986 rpm, because the burst ends 10.5 ms after the spark. 12 ms gave 1,498 but
-  cannot count above 5,000 rpm.
+  cannot count above 5,000 rpm at one spark per turn.
 * In v1.1 this resistor is R6.
 
 Still open: the motorcycle, the real trigger level, and speeds above 25 Hz with
