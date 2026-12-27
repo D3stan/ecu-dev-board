@@ -1,0 +1,4 @@
+# made by kicad-cli, with local paths in it
+*.net
+*.kicad_prl
+*.mov
