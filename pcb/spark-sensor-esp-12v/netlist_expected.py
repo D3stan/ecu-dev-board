@@ -53,7 +53,8 @@ PARTS = {ref: (v, f.replace("spark-sensor-esp:", LIB), c) for ref, (v, f, c) in 
     "C3": C10U, "C4": C10U, "C5": C10U,
     "C7": ("1u", OLD.C0603, "C29936"),
     "C11": C2U2, "C13": C2U2,
-    "R14": ("47R", OLD.R0603, "C23182"),
+    "R13": ("100R", OLD.R0603, "C22775"),     # one type for both; a shorted LED wire then takes 33 mA from the pin at most
+    "R14": ("100R", OLD.R0603, "C22775"),
     "R16": ("100k", OLD.R0603, "C25803"),
     "R17": ("22k", OLD.R0603, "C31850"),
     "R18": ("10k", OLD.R0603, "C25804"),

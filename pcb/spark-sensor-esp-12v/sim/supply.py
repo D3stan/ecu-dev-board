@@ -5,7 +5,7 @@
     python3 sim/supply.py --check   the same runs as pass/fail, exit code 1 on a failure
 
 The spark input is the one of ../spark-sensor-esp and is simulated there (sim/simulate.py).
-Nothing here is measured. Models: M7, TVS and fuse from the values of their data sheets, once with the TVS that
+Nothing here is measured. Models: 1N4007W, TVS and fuse from the values of their data sheets, once with the TVS that
 clamps highest and once with the one that conducts first. The buck converter is only a load that draws constant power;
 its own ripple is a second circuit with ideal switches, without its control loop.
 """
@@ -40,7 +40,7 @@ def pulse(base, us, rise, tau, t0):
 
 
 def chain(source, ri, stop, step, amps=0.15, vbr=TVS_HIGH, rd=RD_LONG, c=C_IN, extra="", want=(), start=None):
-    """Fuse, D2 (M7), TVS, input capacitors and a load of `amps` at 3.3 V. `start`: VIN at the beginning."""
+    """Fuse, D2 (1N4007W), TVS, input capacitors and a load of `amps` at 3.3 V. `start`: VIN at the beginning."""
     watts = 3.3 * amps / 0.8
     net = f"""supply
 vs s 0 {source}

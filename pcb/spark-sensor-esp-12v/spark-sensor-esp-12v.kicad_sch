@@ -9284,7 +9284,7 @@
 				)
 			)
 		)
-		(property "Value" "47R"
+		(property "Value" "100R"
 			(at 229.87 130.175 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9327,7 +9327,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23182"
+		(property "LCSC" "C22775"
 			(at 229.87 125.73 90)
 			(hide yes)
 			(show_name no)
@@ -17523,7 +17523,7 @@
 				)
 			)
 		)
-		(property "Value" "47R"
+		(property "Value" "100R"
 			(at 229.87 120.015 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17566,7 +17566,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23182"
+		(property "LCSC" "C22775"
 			(at 229.87 115.57 90)
 			(hide yes)
 			(show_name no)
