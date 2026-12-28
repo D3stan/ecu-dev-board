@@ -39,7 +39,7 @@ Not from JLCPCB: J1, a three-way 5.08 mm screw terminal. J2, the USB-C socket, i
 
 ## Price
 
-JLCPCB's quote page, 28 December 2026, 5 boards, 0.8 mm, ENIG, Standard assembly, parts placement confirmed, in EUR. Without shipping, tax and the production file check (0.98). Quoted with the 600 W type for D4; the 1000 W type adds less than 1 EUR (*estimate*).
+JLCPCB's quote page, 28 December 2026, 5 boards, 0.8 mm, ENIG, Standard assembly, parts placement confirmed, in EUR. Without shipping and tax. The two columns were quoted with the 600 W type for D4 and without the production file check. The files as they are now cost **150.69** on one side: parts 36.39 with the 1000 W type, production file check 0.98, the rest as below.
 
 | | One side | [Both sides](two-sided/README.md) |
 |---|---|---|

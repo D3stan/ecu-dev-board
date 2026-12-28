@@ -77,13 +77,13 @@ At 60 C air and 150 mA (*simulated*, cautious) every part is at least 34 C below
 
 > The USB-C connector is the board edge itself (right side), it is not a missing part. Tongue 6.60 mm wide (6.40 to 6.80), 8.60 mm from wall to wall (8.40 to 8.80), both slots 1.00 mm wide, inner corners radius 0.50 mm. If this is not possible, ask before production. Edge rails with a routed gap and break-off tabs, no V-cut. Tabs only here, measured from the antenna edge (top): left edge 22 to 28 mm and 43 to 50 mm, right edge 6 to 18 mm and 46 to 50 mm. No tabs on the top edge, on the bottom edge, or on the right edge from 18 to 46 mm (USB contacts and ceramic capacitors). Please remove the rails after assembly.
 
-5. Preview: U1's antenna at the top edge, pin 1 of U2 top right, U3 top left, U4 bottom left; bar of D4 up, D1 and D2 right, D3 left; LED1's cathode right. On 28 December 2026 every part was right, D4 still as the 600 W type in the same case.
+5. Preview: U1's antenna at the top edge, pin 1 of U2 top right, U3 top left, U4 bottom left; bar of D4 up, D1 and D2 right, D3 left; LED1's cathode right. On 28 December 2026 every part of these files was right.
 
 J1: any 5.08 mm three-way screw terminal with the pins in one row, or solder the wires into its 2.6 mm pads.
 
 ### Price, and why one side
 
-JLCPCB's quote page, 28 December 2026, 5 boards with parts, without shipping, tax and step 2: **149.09 EUR**. With [parts on both sides](two-sided/README.md), 23.2 x 45 mm, it is **181.79 EUR**, 22 % more, for a second setup and stencil. [All lines](parts.md#price).
+JLCPCB's quote page, 28 December 2026, 5 boards with parts, without shipping and tax: these files cost **150.69 EUR**, step 2 included. The comparison was made just before D4 and the USB outline changed, without step 2: 149.09 EUR on one side, **181.79 EUR** with [parts on both sides](two-sided/README.md), 23.2 x 45 mm. That is 22 % more, for a second setup and stencil. [All lines](parts.md#price).
 
 One side it is: the small one runs about 9 C hotter (*estimate*), loses half of its ground plane or needs four layers, and saves 5 x 7 mm in a box sized by terminal, plug and antenna.
 
