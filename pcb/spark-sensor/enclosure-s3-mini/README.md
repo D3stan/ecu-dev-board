@@ -69,7 +69,7 @@ The height comes from the S3 MINI end: 1.6 mm floor, 2 mm for the wires to bend,
 | USB-C | The plug goes in with its body, up to about 12.7 x 7.2 mm. The opening is 13.3 x 7.8 mm; a printed opening comes out smaller |
 | J1 | Two 3.5 mm holes in the lid for the screws (blade up to 3 mm, 8 mm deep), two openings of 3.5 x 3.6 mm for wires up to about 3.0 mm with insulation |
 
-**Not waterproof.** The seam has a lip with a V-groove, which stops splashes. The USB opening, the slits of the `0` button and of the catch, the RST hole and the J1 openings let water in. Keep the lid from facing up, stay away from the wheel spray, let both cables hang in a loop lower than the box, and cover the J1 holes with tape.
+**Not waterproof.** The lip behind the seam stops direct spray only: the seam is 0.2 mm open all round, and water can creep in. A thin film of silicone grease on the lip and tape over the two slits of the catch help. The USB opening, the slits of the `0` button and of the catch, the RST hole and the J1 openings let water in. Keep the lid from facing up, stay away from the wheel spray, let both cables hang in a loop lower than the box, and cover the J1 holes with tape.
 
 ## Opening and the catch
 
@@ -78,9 +78,11 @@ The two screws hold only the spark end. At the USB end the lid has two spring fi
 To open:
 
 1. Undo the two M3 screws from below.
-2. Put a fingernail or a flat screwdriver in the groove of the seam, beside the USB opening, and lift the lid straight up. The ridges have 45 degree flanks: the fingers bend out by 0.5 mm and let go. Calculated: about 14 N for both, 1.0 % strain in the fingers. Do not lever the fingers outwards: further than that they can break.
+2. Lift the lid straight up at the two **corners** of the USB end, outside the slits, or on the long RST side near that end. **Never under the fingers**, right beside the USB opening: a blade there pushes the ridge deeper into its groove. The ridges have 45 degree flanks: the fingers bend out by 0.25 to 0.5 mm and let go. Calculated: 5 to 14 N for both, up to 1.0 % strain. Do not lever the fingers outwards: further than that they can break. This is a catch for now and then, not for hundreds of times.
 
-The USB plug and its cable tie can stay on. To close, press the USB end down until both fingers click, then put in the screws. A closed catch is not bent, so it does not tire.
+The USB plug and its tie can stay on if the head of the tie does not touch a finger, see [Cables](#cables-and-mounting). To close, press the USB end down until both fingers click. Then **push the lid towards the J1 end while you tighten the screws**: clicking shut moves it 0.25 mm the other way, and there the catch holds only half as much.
+
+If a finger breaks, the screws still hold the lid. Before you trust the catch on the bike, close the empty box, put the screws in and pull the USB end up by hand.
 
 **What touches first:** the posts of the lid touch the sensor board while the seam is still 0.2 mm open. This is on purpose: the screws then clamp the board, not the seam. The gap is normal; do not tighten the screws to close it. This works for boards of 1.4 mm and more.
 
@@ -90,7 +92,7 @@ The USB plug and its cable tie can stay on. To close, press the USB end down unt
 |---|---|
 | **Box on the frame** | **Floor against the tube**, two ties through the tunnels and around the tube only |
 | **`0` side** | **Never a tie or Velcro over it.** A strap holds the button down: GPIO0 is then low at power-up, the ESP32 does not start the program and **records nothing** |
-| USB cable | Tie (up to 3.6 mm wide) through the ledge and around the body of the plug. Put a strip of foam tape between ledge and plug (0.3 mm or more free): without it the tie pulls the plug down and strains the socket |
+| USB cable | Tie 2.5 mm wide through the ledge, at its outer side, and around the body of the plug, with the **head on top of the plug**: beside it, it blocks a finger of the catch. First wind two turns of electrical tape around the plug body, to fill the 0.33 mm above the ledge. **No foam tape there**: 1 mm of it pushes the plug up and strains the socket |
 | Spark wires | Bend both down along the end wall, side by side, and put a tie 2.5 mm wide through the curved slot and across them. The slot is 7 mm below the openings, with room for two wires of 3.0 mm. For stiff wires that will not bend so tightly: tie them to the frame close to the box |
 | Both cables | Tie them to the frame too, close to the box |
 
@@ -112,18 +114,18 @@ Tunnel 2 lies under the button and the RST hole. It cannot move a few millimetre
 
 Above 21.4 mm the `0` tongue is the only thing that is printed of the base, 6 x 1.6 mm. Without the tower and the minimum layer time it stays hot and gets soft and crooked. The tongue and the two fingers of the lid stand upright and bend across their layers. The calculated stress is low (about 10 MPa in the tongue, 20 MPa in the fingers while they click), but layers that stick badly will break there.
 
-The lettering is in the first two layers of the lid. The insides of A, B, D, P and R are left out, because such small islands come loose from the print bed.
+The lettering is in the first two layers of the lid. The insides of A, B, D, P and R are left out, because such small islands come loose from the print bed. The `0` sits close to the rounded edge: the 0.3 mm of plastic between them may not print. That is only a blemish; to change it, move the digit 0.6 mm inwards in `fusion_build.py`.
 
-**Buy:** 2 screws M3x12, cylinder or pan head (head up to 6 mm wide and 3 mm high). Foam tape about 1 mm thick. Two cable ties 2.5 mm wide and 150 mm long for the cables (up to 3.6 mm at the USB end), two up to 4.8 mm wide for the frame.
+**Buy:** 2 screws M3x12, cylinder or pan head (head up to 6 mm wide and 3 mm high). Foam tape about 1 mm thick, for the lid pads. Two cable ties 2.5 mm wide and 150 mm long for the cables, two up to 4.8 mm wide for the frame.
 
 ## Assemble
 
-1. Try the empty box first: the lid must go straight down, with the tongue in its notch, and click at the USB end. Open it again as [described](#opening-and-the-catch). Push each M3 screw through the thin layer in the base.
+1. Run a blade through the two slits of the catch: a finger that hangs on strings of plastic can crack at the first click. Try the empty box first: the lid must go straight down, with the tongue in its notch, and click at the USB end. Open it again as [described](#opening-and-the-catch). Push each M3 screw through the thin layer in the base.
 2. Solder the headers of the S3 MINI **downwards**, or solder the wires. Fit the 47 ohm on D3 (not needed on a v1.1 variant C board, which has it as R6) and the 1 kohm in the wire from OUT_N to GPIO5.
 3. Put in the spark-sensor board, J1 at the end with the two square openings.
 4. Put the S3 MINI on its pegs, USB at the notch and button `0` at the tongue. Lay the wires **flat on the floor**, between the boards and under the S3 MINI: they pass below the antenna. Nothing over the antenna.
 5. Stick foam tape on the four lid pads for the S3 MINI.
-6. Lid on, press the USB end down until it clicks, then two M3x12 from below. Stop when they get tight: they cut their thread in plastic. The seam stays about 0.2 mm open.
+6. Lid on, press the USB end down until it clicks, then two M3x12 from below while you push the lid towards the J1 end. Stop when they get tight: they cut their thread in plastic. The seam stays about 0.2 mm open.
 7. Push the wires into J1 and tighten its screws through the lid. Match SPARK and GND: **never swap them**. This is for variant C: GND on the coil tap shorts the CDI.
 8. Small ties on both cables, then the box on the frame, see [Cables and mounting](#cables-and-mounting). Press `0` once to feel the click.
 
