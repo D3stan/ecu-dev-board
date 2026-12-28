@@ -27,7 +27,7 @@ The spark sensor and the ESP32-S3 on one board: a wire from the primary of a CDI
 | 1 (square) | 3V3 | LED: external LED to GND, 120 ohm is on the board |
 | 2 | GND | GND |
 | 3 | TX (GPIO43) | WHL: wheel sensor, GPIO7 through 1k, **3.3 V at most** |
-| 4 | RX (GPIO44) | 3V3 for the wheel sensor, up to about 50 mA (*estimate*) |
+| 4 | RX (GPIO44) | 3V3 for the wheel sensor, up to about 10 mA (*estimate*); its current heats U2 too, see [Power](#power) |
 | 5 | IO0 | BTN: external button to GND, next to the one on the board |
 | 6 | EN | GND |
 
@@ -48,7 +48,7 @@ CONFIG_SPARK_FALLING=y
 - **Do not reuse the settings file of the bench board** (WEMOS S3 MINI). It says 4 MB, spark on GPIO5 and button on GPIO0. With it this board would look for sparks on its button.
 - Build fresh: remove `firmware/sdkconfig` and `firmware/build/` first, because old settings win over the defaults.
 
-Check with `esptool.py flash_id` that the board says 8 MB, then flash over USB: `esptool.py --chip esp32s3 write_flash @flash_args` in the build folder. If the board does not answer, connect IO0 to GND on J3, plug USB in, then let go. With a pogo clip on J3, take 3.3 V from the clip **or** 5 V from USB, not both.
+Check with `esptool.py flash_id` that the board says 8 MB, then flash over USB: `esptool.py --chip esp32s3 write_flash @flash_args` in the build folder. If the board does not answer, connect IO0 to GND on J3, plug USB in, then let go. With a pogo clip on J3, leave its 3V3 wire open and power the board from USB: U2 must not get 3.3 V at its output while it has no input (*datasheet*).
 
 GPIO5 and GPIO7 use the pull-ups inside the ESP, which the firmware turns on. IO0 and EN have 10k on the board.
 
@@ -174,12 +174,14 @@ The 2.5 to 3.1 mA last some nanoseconds, while the pin's own capacitance empties
 
 | Average current | Cooling | Board, mean | Inside U2 (limit 125 C) |
 |---|---|---|---|
-| 100 mA | cautious, 10 W/m2K | 82 C | 98 C |
-| **150 mA** (*estimate* for this firmware) | cautious, 10 W/m2K | 92 C | **118 C** |
-| 150 mA | likely, 13 W/m2K | 85 C | 110 C |
-| 200 mA | likely, 13 W/m2K | 93 C | 127 C |
+| 100 mA | cautious, 10 W/m2K | 82 C | 99 C |
+| **150 mA** (*estimate* for this firmware) | cautious, 10 W/m2K | 92 C | **119 C** |
+| 150 mA | likely, 13 W/m2K | 85 C | 111 C |
+| 200 mA | likely, 13 W/m2K | 93 C | 128 C |
 
-The board is so small that the module's own 0.5 W heats U2 as well; an earlier estimate of 89 C left that out. U2 has 68 mm2 of copper on top. A second piece on the back would gain 2 C and cut the ground plane, so there is none. 60 C is therefore the most this board should see, not a normal day: the button is only made for 80 C, and in the table it gets 78 to 84 C. Keep the box out of the sun and measure the current ([First power-up](#first-power-up)).
+The board is so small that the module's own 0.5 W heats U2 as well; an earlier estimate of 89 C left that out. U2 has 68 mm2 of copper on top. A second piece on the back would gain 2 C and cut the ground plane, so there is none. A wheel sensor that takes 50 mA from J4 would bring U2 to 132 C in the cautious case, 10 mA to 122 C.
+
+60 C is therefore the most this board should see, not a normal day, and two other parts are at their limit there first. The button is made for 80 C and gets 77 to 85 C in the table. The module is made for 85 C in the air right next to it (*datasheet*), and the board under it reaches 89 to 107 C. At 45 C around the board everything is 15 C cooler. Keep the box out of the sun and measure the current ([First power-up](#first-power-up)).
 
 The only Basic regulator for this current, AMS1117-3.3, needs up to 1.3 V and fails at 4.5 V input. A switching regulator would take away about a third of the heat, but adds an inductor and noise next to the antenna and the spark input. It is the thing to change if the measured board gets too hot.
 
@@ -193,7 +195,7 @@ JLCPCB places the module only in **Standard** assembly, with X-ray ([its part pa
 2. Assembly: PCBA type **Standard**, top side. Edge rails and fiducials: **added by JLCPCB**. Confirm parts placement: **yes** (0.45 USD). The order page itself was not opened, so names may differ a little.
 3. Upload `production/jlcpcb/bom.csv` and `production/jlcpcb/cpl.csv`, and write this in the remarks:
 
-> Please add the edge rails with a routed gap and break-off tabs, no V-cut. No tabs at the antenna edge (top, module U1 is flush with the edge) and none at the USB socket J2 (right edge, it sticks out 0.4 mm). Please remove the rails after assembly.
+> Please add the edge rails with a routed gap and break-off tabs, no V-cut. No tabs at the antenna edge (top, module U1 is flush with the edge) and none at the USB socket J2 (right edge, it sticks out 0.4 mm). Tabs only here, measured from the antenna edge: left edge 23 to 36 mm and 41 to 48 mm, right edge 6 to 18 mm and 41 to 48 mm, or anywhere on the bottom edge. No tabs on the left edge from 4 to 22 mm and on the right edge from 20 to 38 mm: capacitors and tracks are close to the edge there. Please remove the rails after assembly.
 
 4. Check these in the preview. Seen from the top, with the antenna up:
 

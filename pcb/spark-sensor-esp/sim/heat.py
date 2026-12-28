@@ -49,8 +49,11 @@ def grid():
 
     def cells(ref, pad=None):
         f = board.FindFootprintByReference(ref)
-        b = max((q for q in f.Pads() if q.GetNumber() == pad), key=lambda q: q.GetEffectivePolygon(pcbnew.F_Cu).Area()
-                ).GetBoundingBox() if pad else f.GetBoundingBox(False)
+        # one pad, or the area of all pads: the footprint's own box would add the antenna and its keep-out
+        pads = [q for q in f.Pads() if pad in (None, q.GetNumber())]
+        b = pcbnew.BOX2I()
+        for q in ([max(pads, key=lambda q: q.GetEffectivePolygon(pcbnew.F_Cu).Area())] if pad else pads):
+            b.Merge(q.GetBoundingBox())
         return [i for i in range(nx * ny) if b.Contains(pcbnew.VECTOR2I(x0 + step * (i % nx) + step // 2,
                                                                           y0 + step * (i // nx) + step // 2))]
     return net, vias, nx, ny, cells("U2", "2"), cells("U1")
