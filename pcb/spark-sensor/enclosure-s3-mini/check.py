@@ -272,7 +272,7 @@ at_least("ledge beyond the end wall", box.max.X - L, 6.0)
 at_least("ledge: plastic over the tunnel", sk[1][1] - sk[1][0], 1.6)
 at_least("ledge: plastic under the tunnel", sk[0][1] - sk[0][0], 1.6)
 at_least("ledge: plastic outside the tunnel", (lambda m: m[1] - m[0])(material(base, (0, yc, sk[0][1] + 1), "x")[-1]), 1.6)
-between("ledge to the USB plug (a strip of foam tape goes here)", usb.min.Z - sk[1][1], 0.25, 0.6)
+between("ledge to the USB plug (electrical tape around the plug fills it)", usb.min.Z - sk[1][1], 0.25, 0.6)
 for z in (8.5, 10, 12, 13.5):  # 45 degrees: one mm further out needs one mm more height
     out = material(base, (0, yc, z), "x")[-1][1] - L
     say(out < 0.02 + max(0, z - 7.8), "ledge underside at z %.1f sticks out" % z, "%.2f mm" % out, "<= %.2f, 45 degrees" % max(0, z - 7.8))
