@@ -46,7 +46,7 @@ PARTS = {ref: (v, f.replace("spark-sensor-esp:", LIB), c) for ref, (v, f, c) in 
     "F1": ("1A 63V", "Fuse:Fuse_1206_3216Metric", "C136343"),
     "D2": ("1N4007W", SOD123F, "C18199088"),
     "D3": ("RB160M-60", SOD123F, "C84992"),
-    "D4": ("SMBJ33A", "Diode_SMD:D_SMB", "C353366"),
+    "D4": ("SMB10J33A", "Diode_SMD:D_SMB", "C7429895"),
     "U2": ("LMR51606Y", "Package_TO_SOT_SMD:SOT-23-6", "C22439294"),
     "L1": ("10uH", "Inductor_SMD:L_Changjiang_FNR4030S", "C167879"),
     "C2": C100N, "C6": C100N, "C8": C100N, "C9": C100N, "C10": C100N, "C12": C100N,

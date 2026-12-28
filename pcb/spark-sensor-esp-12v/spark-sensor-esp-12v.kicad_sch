@@ -14267,7 +14267,7 @@
 		(dnp no)
 		(uuid "a565e909-b99e-5d51-9832-1529525b5f88")
 		(property "Reference" "D4"
-			(at 85.2 231.4575 90)
+			(at 86.32 231.4575 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14276,8 +14276,8 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ33A"
-			(at 85.2 233.3625 90)
+		(property "Value" "SMB10J33A"
+			(at 86.32 233.3625 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14319,7 +14319,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C353366"
+		(property "LCSC" "C7429895"
 			(at 78.74 232.41 90)
 			(hide yes)
 			(show_name no)

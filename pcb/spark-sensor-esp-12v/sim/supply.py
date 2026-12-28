@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Simulate the 12 V supply of spark-sensor-esp-12v.
 
-    python3 sim/supply.py           every table quoted in the README
+    python3 sim/supply.py           every table, with the sources of the pulses
     python3 sim/supply.py --check   the same runs as pass/fail, exit code 1 on a failure
 
 The spark input is the one of ../spark-sensor-esp and is simulated there (sim/simulate.py).
-Nothing here is measured. Models: 1N4007W, TVS and fuse from the values of their data sheets, once with the TVS that
-clamps highest and once with the one that conducts first. The buck converter is only a load that draws constant power;
+Nothing here is measured. The pulses: ISO 7637-2, 12 V. The values of its 2004 edition and the load dumps of ISO 16750-2 are
+quoted in TI's TIDUC41 (table 7) and TIDUC42; -150, +112, -220 and +150 V are said to be the maxima of the 2011 edition, by
+a web search, not by the standard. Both are for cars. Models: 1N4007W, TVS and fuse from the values of their data sheets, once
+with the TVS that clamps highest, at 25 and 85 C, and once with the one that conducts first. The buck converter is only a load that draws constant power;
 its own ripple is a second circuit with ideal switches, without its control loop.
 """
 import os
@@ -19,10 +21,12 @@ from ngspice import run  # noqa: E402
 VIN_MAX, VIN_ABS = 65.0, 70.0      # LMR51606: recommended and absolute maximum
 D3_MAX = 60.0                      # RB160M-60: reverse voltage
 FUSE_R, FUSE_I2T = 0.49, 0.10      # JFC1206-1100FS: cold resistance, A2s to melt
-# SMBJ33A: breakdown at 1 mA and dynamic resistance. ST gives 1.08 ohm for 10/1000 us and 0.512 ohm for 8/20 us
+# SMB10J33A: breakdown at 1 mA and 25 C, and 53.3 V at 18.76 A for 10/1000 us. Shorter pulses warm it less and clamp
+# lower, but the data sheet gives no number for them, so this resistance is used everywhere
 TVS_HIGH, TVS_LOW = 40.6, 36.7
-RD_LONG, RD_SHORT = 1.08, 0.512
-TVS_W_1MS = 600.0                  # 10/1000 us
+RD = (53.3 - 40.6) / 18.76
+HOT = 1.06                         # 85 C: +0.1 % per degree (from ST's SMBJ33A)
+TVS_J = {1: 1.0, HOT: 0.6}         # 1000 W for 1 ms at 25 C, 60 % of it at 85 C (figure 1)
 C_IN = 2 * 2.2e-6                  # C11, C13
 DERATED = 0.45                     # what is left of a 100 V 1206 X7R capacitor near 50 V (estimate)
 LEAD_L, LEAD_R, LEAD_C = 1e-6, 0.03, 100e-12   # about a metre of wire and its way back
@@ -39,7 +43,7 @@ def pulse(base, us, rise, tau, t0):
         (t0 + rise + tau * k / 8, base + us * math.exp(-k / 8)) for k in range(1, 57)] + [(t0 + rise + 8 * tau, base)]
 
 
-def chain(source, ri, stop, step, amps=0.15, vbr=TVS_HIGH, rd=RD_LONG, c=C_IN, extra="", want=(), start=None):
+def chain(source, ri, stop, step, amps=0.15, vbr=TVS_HIGH, c=C_IN, extra="", want=(), start=None):
     """Fuse, D2 (1N4007W), TVS, input capacitors and a load of `amps` at 3.3 V. `start`: VIN at the beginning."""
     watts = 3.3 * amps / 0.8
     net = f"""supply
@@ -51,7 +55,7 @@ rf t f {FUSE_R}
 d2 f vin m7
 .model m7 d(is=2.55n n=1.75 rs=0.04 cjo=15p tt=2u bv=1000 ibv=5u)
 * the TVS: nothing up to its breakdown, then its dynamic resistance; a plain diode forwards
-btv vin 0 i = v(vin) > {vbr} ? (v(vin)-{vbr})/{rd} : (v(vin) < -0.7 ? (v(vin)+0.7)/0.05 : v(vin)*1e-7)
+btv vin 0 i = v(vin) > {vbr} ? (v(vin)-{vbr})/{RD} : (v(vin) < -0.7 ? (v(vin)+0.7)/0.05 : v(vin)*1e-7)
 cin vin c1 {c}
 rc c1 0 5m
 bl vin 0 i = v(vin) > 3.6 ? {watts}/v(vin) : 0
@@ -64,7 +68,7 @@ rk vin 0 1e6
     r = run("\n".join(x for x in net.splitlines() if x), ["vin", "t", "f", "vs#branch", *want])
     t, vin = r["time"], r["vin"]
     i = [-x for x in r["vs#branch"]]
-    tvs = [max(0.0, (v - vbr) / rd) for v in vin]
+    tvs = [max(0.0, (v - vbr) / RD) for v in vin]
 
     def integral(y):
         return sum((a + b) / 2 * (q - p) for a, b, p, q in zip(y, y[1:], t, t[1:]))
@@ -77,13 +81,12 @@ def iso(which, us, **kw):
     v0 = 13.5 - 0.7
     if which == "1":         # the supply goes away, then the pulse; source 10 ohm
         pts = [(0, 13.5), (1e-4, 13.5), (1.01e-4, 0)] + [(t + 1.5e-4, v) for t, v in pulse(0, us, 1e-6, 870e-6, 1e-6)[1:]]
-        return chain(pwl(pts), 10, 6e-3, 2e-6, start=v0, rd=RD_LONG, **kw)
+        return chain(pwl(pts), 10, 6e-3, 2e-6, start=v0, **kw)
     if which == "2a":
-        # 50 us lies between the two pulses the data sheet gives, so take the mean of their resistances
-        return chain(pwl(pulse(13.5, us, 1e-6, 21.7e-6, 1e-5)), 2, 2.5e-4, 5e-8, start=v0, rd=(RD_LONG + RD_SHORT) / 2, **kw)
+        return chain(pwl(pulse(13.5, us, 1e-6, 21.7e-6, 1e-5)), 2, 2.5e-4, 5e-8, start=v0, **kw)
     one = pulse(0, us, 5e-9, 65e-9, 0)[1:]                       # 150 ns, 100 us apart, ten of them
     pts = [(0, 13.5)] + [(1e-6 + k * 1e-4 + t, 13.5 + v) for k in range(10) for t, v in one]
-    return chain(pwl(pts), 50, 1e-3, 2e-8, start=v0, rd=RD_SHORT, **kw)
+    return chain(pwl(pts), 50, 1e-3, 2e-8, start=v0, **kw)
 
 
 def spark_on_supply(volt, vbr=TVS_HIGH):
@@ -99,7 +102,7 @@ lh s t {LEAD_L}
 rf t f {FUSE_R}
 d2 f vin m7
 .model m7 d(is=2.55n n=1.75 rs=0.04 cjo=15p tt=2u bv=1000 ibv=5u)
-btv vin 0 i = v(vin) > {vbr} ? (v(vin)-{vbr})/{RD_SHORT} : v(vin)*1e-7
+btv vin 0 i = v(vin) > {vbr} ? (v(vin)-{vbr})/{RD} : v(vin)*1e-7
 cin vin 0 {C_IN * DERATED}
 rl vin 0 200
 .options method=gear reltol=1e-3
@@ -108,7 +111,7 @@ rl vin 0 200
     r = run(net, ["vin", "t", "f"])
     t = r["time"]
     i = [(a - b) / FUSE_R for a, b in zip(r["t"], r["f"])]
-    p = [max(0.0, (v - vbr) / RD_SHORT) * v for v in r["vin"]]
+    p = [max(0.0, (v - vbr) / RD) * v for v in r["vin"]]
 
     def integral(y):
         return sum((a + b) / 2 * (n - m) for a, b, m, n in zip(y, y[1:], t, t[1:]))
@@ -152,6 +155,8 @@ def cases():
                             ("pulse 2a, +112 V, 2 ohm, 50 us", "2a", 112), ("pulse 3a, -220 V, 50 ohm, 150 ns", "3", -220),
                             ("pulse 3b, +150 V, 50 ohm, 150 ns", "3", 150)):
         out[name] = iso(which, us, c=C_IN * (DERATED if us > 0 else 1))
+        if us > 0:
+            out[name + ", D4 at 85 C"] = iso(which, us, c=C_IN * DERATED, vbr=TVS_HIGH * HOT)
     dump = [(0, 14), (1e-3, 14), (6e-3, 35), (406e-3, 35), (420e-3, 14)]
     out["load dump, 35 V for 400 ms, 0.5 ohm"] = chain(pwl(dump), 0.5, 0.45, 5e-5, vbr=TVS_LOW, start=13.2)
     out["35 V for ever"] = chain("35", 0.1, 0.02, 1e-5, vbr=TVS_LOW, start=34.2)
@@ -181,20 +186,26 @@ def main(check):
             need(r["i2t"] < 0.22 * FUSE_I2T, f"{name}: fuse, too much for many pulses")
     need(max(res["load dump, 35 V for 400 ms, 0.5 ohm"]["tvs"]) == 0, "load dump: the TVS conducts")
     need(min(res["starting: 6 V, Wi-Fi sending (0.36 A)"]["vin"]) > 4.0, "starting: VIN below 4.0 V")
-    print("\nTVS at 25 C; per degree its breakdown moves by 0.1 %")
 
-    print("\nmore than it is made for: fuse opens after (I2t = 0.10), energy in the TVS by then")
-    for v, ri in ((45, 0.1), (60, 0.1), (101, 0.5), (101, 4)):
-        r = chain(f"pwl(0 13 1e-3 {v})", ri, 0.05, 5e-6, start=12.3, vbr=TVS_LOW)
-        acc, e, t = 0.0, 0.0, r["time"]
-        for k in range(1, len(t)):
-            dt = t[k] - t[k - 1]
-            acc += r["i"][k] ** 2 * dt
-            e += r["tvs"][k] * r["vin"][k] * dt
-            if acc > FUSE_I2T:
-                break
-        print(f"{v} V, {ri} ohm: {max(r['i']):.0f} A, VIN {max(r['vin']):.0f} V, "
-              + (f"fuse after {t[k] * 1e3:.1f} ms, TVS {e:.2f} J" if acc > FUSE_I2T else f"not within 50 ms, TVS {e:.2f} J"))
+    print("\nmore than it is made for, rising in 5 ms (ISO 16750-2 test A: 79 to 101 V, 0.5 to 4 ohm, 10 ms minus 5 at most).")
+    print("Until the fuse opens (I2t = 0.10): V, ohm, D4 | ms | highest VIN | energy in D4, J (it takes this in 1 ms)")
+    for v, ri in ((45, 0.1), (60, 0.1), (79, 0.5), (79, 4), (101, 0.5), (101, 4)):
+        for vbr, hot in ((TVS_LOW, 1), (TVS_HIGH, 1), (TVS_HIGH, HOT)):
+            r = chain(f"pwl(0 13 5e-3 {v})", ri, 0.05, 2e-5, start=12.3, vbr=vbr * hot)
+            acc, e, t = 0.0, 0.0, r["time"]
+            for k in range(1, len(t)):
+                dt = t[k] - t[k - 1]
+                acc += r["i"][k] ** 2 * dt
+                e += r["tvs"][k] * r["vin"][k] * dt
+                if acc > FUSE_I2T:
+                    break
+            high = max(r["vin"][:k + 1])
+            print(f"{v}, {ri}, {vbr * hot:.1f} V at {25 if hot == 1 else 85} C | "
+                  + (f"{t[k] * 1e3:.1f}" if acc > FUSE_I2T else "not within 50") + f" | {high:.1f} | {e:.2f} ({TVS_J[hot]:.1f})")
+            if v >= 79:             # what the README says about a load dump without suppression
+                need(high < D3_MAX, f"{v} V, {ri} ohm: VIN above the limit of D3")
+                need(acc > FUSE_I2T and (hot > 1 or e < TVS_J[1]), f"{v} V, {ri} ohm: energy in D4")
+    print("Afterwards the open fuse has up to 100 V across it, made for 63 V.")
 
     print("\nGND and SPARK swapped, one spark: VIN, A in the fuse, I2t, mJ in the TVS, W at 100 and 250 sparks per second")
     for v in (150, 300, 400):

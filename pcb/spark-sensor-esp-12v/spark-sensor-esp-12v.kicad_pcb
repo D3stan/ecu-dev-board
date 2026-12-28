@@ -5916,7 +5916,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ33A"
+		(property "Value" "SMB10J33A"
 			(at 0 3.1 270)
 			(layer "F.Fab")
 			(uuid "c730377f-8c8d-44c6-9b08-b13cf1852941")
@@ -5953,7 +5953,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C353366"
+		(property "LCSC" "C7429895"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
