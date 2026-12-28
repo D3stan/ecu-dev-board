@@ -78,9 +78,9 @@ def load(lib, name):
 
 
 for s in ("Device:R", "Device:C", "Device:LED", "Diode:1N4148WS", "Transistor_BJT:MMBT3904", "Switch:SW_Push",
-          "74xGxx:74LVC1G17", "Regulator_Linear:TLV1117-33", "RF_Module:ESP32-S3-MINI-1",
+          "74xGxx:74LVC1G17", "Regulator_Linear:TLV76133DCY", "RF_Module:ESP32-S3-MINI-1",
           "Connector:USB_C_Receptacle_USB2.0_16P", "Connector:Screw_Terminal_01x02", "Connector:TestPoint",
-          "Connector_Generic:Conn_01x06", "Mechanical:MountingHole",
+          "Connector_Generic:Conn_01x06", "Power_Protection:USBLC6-2SC6", "Mechanical:MountingHole",
           "power:+3V3", "power:VBUS", "power:GND", "power:PWR_FLAG"):
     load(*s.split(":"))
 
@@ -101,7 +101,8 @@ def names(lib_id):
 # Pinouts checked against the data sheets of the parts that are ordered.
 assert names("Diode:1N4148WS") == {"1": "K", "2": "A"}
 assert names("Transistor_BJT:MMBT3904") == {"1": "B", "2": "E", "3": "C"}
-assert names("Regulator_Linear:TLV1117-33") == {"1": "GND", "2": "VO", "3": "VI"}
+assert names("Regulator_Linear:TLV76133DCY") == {"1": "GND", "2": "VO", "3": "VI"}
+assert names("Power_Protection:USBLC6-2SC6") == {"1": "I/O1", "2": "GND", "3": "I/O2", "4": "I/O2", "5": "VBUS", "6": "I/O1"}
 assert names("Device:LED") == {"1": "K", "2": "A"}
 U1_USED = {"3": "3V3", "4": "IO0", "8": "IO4", "9": "IO5", "10": "IO6", "11": "IO7",
            "23": "USB_D-", "24": "USB_D+", "39": "TXD0", "40": "RXD0", "45": "EN"}
@@ -246,16 +247,22 @@ wire(P("J2", "B5"), P("R9", "1"))
 wire(P("R8", "2"), (91.44, 45.72), (91.44, 50.8))
 wire(P("R9", "2"), (91.44, 48.26))
 power("GND", 91.44, 50.8)
-for name, a, b in (("USB_DM", "A7", "B7"), ("USB_DP", "A6", "B6")):
+place("U4", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", 106.68, 58.42, lcsc="C7519",
+      fp="Package_TO_SOT_SMD:SOT-23-6", fields="below", dx=10.16, dy=10.16)
+power("VBUS", *P("U4", "5"))
+power("GND", *P("U4", "2"))
+for name, a, b, near, far in (("USB_DM", "A7", "B7", "1", "6"), ("USB_DP", "A6", "B6", "3", "4")):
     ya, yb = P("J2", a)[1], P("J2", b)[1]
     wire(P("J2", a), (60.96, ya), (60.96, yb), P("J2", b))
-    label_at(name, (60.96, yb), 5.08, "bidirectional")
+    wire((60.96, yb), (91.44, yb), (91.44, P("U4", near)[1]), P("U4", near))     # past the protection first
+    label_stub(name, 76.2, yb, up=2.54 if near == "1" else -2.54, angle=180, shape="bidirectional")
+    label_at(name, P("U4", far), 5.08, "bidirectional")
 for pin in ("A8", "B8"):
     no_connect(P("J2", pin))
 wire(P("J2", "SH"), (P("J2", "SH")[0], 81.28), (P("J2", "A1")[0], 81.28))
 wire(P("J2", "A1"), (P("J2", "A1")[0], 81.28))
 power("GND", P("J2", "A1")[0], 81.28)
-place("U2", "Regulator_Linear:TLV1117-33", "TLV1117LV33", 111.76, 30.48, lcsc="C15578",
+place("U2", "Regulator_Linear:TLV76133DCY", "TLV76133", 111.76, 30.48, lcsc="C7527500",
       fp="Package_TO_SOT_SMD:SOT-223-3_TabPin2", fields="above", dx=5.08)
 power("GND", *P("U2", "1"))
 Cap("C3", "10u", "C96446", 99.06, 34.29)
@@ -282,6 +289,9 @@ Cap("C7", "1u", "C15849", 151.13, 50.8)
 wire(P("U1", "45"), (162.56, 46.99), (151.13, 46.99), (146.05, 46.99))
 wire(P("R10", "2"), (162.56, 46.99))
 glabel("EN", 146.05, 46.99, 180)
+R("R15", "10k", "C25804", 139.7, 66.04)
+power("+3V3", *P("R15", "1"))
+label_at("IO0", P("R15", "2"), 5.08)
 for pin, net, shape in (("4", "IO0", "passive"), ("8", "SPARK_N", "input"), ("9", "BTN", "input"),
                         ("10", "LED", "output"), ("11", "WHEEL", "input")):
     label_at(net, P("U1", pin), -5.08, shape)
@@ -365,7 +375,7 @@ power("GND", *P("SW1", "1"))
 Cap("C8", "100n", "C14663", 247.65, YB + 3.81)
 wire(P("R11", "2"), P("C8", "1"), (256.54, YB))
 glabel("BTN", 256.54, YB, 0, "output")
-note("The pull-ups of BTN, WHEEL and IO0 are inside the ESP32-S3", 210.82, 85.09)
+note("The pull-ups of BTN and WHEEL are inside the ESP32-S3", 210.82, 85.09)
 
 glabel("LED", 217.17, YL, 180, "input")
 R("R13", "47R", "C23182", 229.87, YL, 90)

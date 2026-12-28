@@ -23,19 +23,19 @@ NETS = {
     "SPARK_BUF": pins("U3.4 R7.1"),
     "SPARK_N": pins("R7.2 TP1.1 U1.8"),
     # power
-    "VBUS": pins("J2.A4 J2.A9 J2.B4 J2.B9 C3.1 U2.3"),
-    "+3V3": pins("U2.2 C4.1 C5.1 C6.1 C2.1 U1.3 U3.5 R6.1 R10.1 J3.1 J4.4"),
+    "VBUS": pins("J2.A4 J2.A9 J2.B4 J2.B9 C3.1 U2.3 U4.5"),
+    "+3V3": pins("U2.2 C4.1 C5.1 C6.1 C2.1 U1.3 U3.5 R6.1 R10.1 R15.1 J3.1 J4.4"),
     "GND": pins("J1.2 J2.A1 J2.A12 J2.B1 J2.B12 J2.SH R8.2 R9.2 C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 "
-                "R4.2 D1.1 Q1.1 U2.1 U3.3 SW1.1 LED1.1 J3.2 J4.2 J4.6 " + " ".join(f"U1.{n}" for n in U1_GND)),
+                "R4.2 D1.1 Q1.1 U2.1 U3.3 U4.2 SW1.1 LED1.1 J3.2 J4.2 J4.6 " + " ".join(f"U1.{n}" for n in U1_GND)),
     # USB
     "Net-(J2-CC1)": pins("J2.A5 R8.1"),
     "Net-(J2-CC2)": pins("J2.B5 R9.1"),
-    "USB_DM": pins("J2.A7 J2.B7 U1.23"),
-    "USB_DP": pins("J2.A6 J2.B6 U1.24"),
+    "USB_DM": pins("J2.A7 J2.B7 U4.1 U4.6 U1.23"),
+    "USB_DP": pins("J2.A6 J2.B6 U4.3 U4.4 U1.24"),
     # flashing row, in the order of requirement B4: 3V3, GND, TX, RX, IO0, EN
     "TX": pins("U1.39 J3.3"),
     "RX": pins("U1.40 J3.4"),
-    "IO0": pins("U1.4 J3.5"),
+    "IO0": pins("U1.4 R15.2 J3.5"),
     "EN": pins("U1.45 R10.2 C7.1 J3.6"),
     # button GPIO5, LED GPIO6, wheel sensor GPIO7
     "BTN_EXT": pins("J4.5 SW1.2 R11.1"),
@@ -58,8 +58,9 @@ ROW6 = "spark-sensor-esp:Row_1x06_P2.54mm"
 # ref -> (value, footprint, LCSC number or "" for parts JLCPCB does not place)
 PARTS = {
     "U1": ("ESP32-S3-MINI-1-N8", "spark-sensor-esp:ESP32-S3-MINI-1", "C2913206"),
-    "U2": ("TLV1117LV33", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "C15578"),
+    "U2": ("TLV76133", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "C7527500"),
     "U3": ("74LVC1G17", "Package_TO_SOT_SMD:SOT-23-5", "C151394"),
+    "U4": ("USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", "C7519"),
     "J2": ("TYPE-C-31-M-12", "spark-sensor-esp:USB_C_TYPE-C-31-M-12", "C165948"),
     "Q1": ("MMBT3904", "Package_TO_SOT_SMD:SOT-23", "C20526"),
     "D1": ("1N4148WS", "Diode_SMD:D_SOD-323", "C2128"),
@@ -77,6 +78,7 @@ PARTS = {
     "R12": ("1k", R0603, "C21190"),
     "R13": ("47R", R0603, "C23182"),
     "R14": ("120R", R0603, "C22787"),
+    "R15": ("10k", R0603, "C25804"),
     "C1": ("2.2n C0G", C0805, "C28260"),
     "C2": ("100n", C0603, "C14663"),
     "C3": ("10u", C0603, "C96446"),

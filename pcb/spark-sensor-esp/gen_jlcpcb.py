@@ -14,7 +14,7 @@ import sys
 from check_netlist import read
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROTATE = {"U2": 180, "U3": 270, "Q1": 180}                 # degrees to add; all other parts: 0
+ROTATE = {"U2": 270, "U3": 270, "U4": 270, "Q1": 180}                 # degrees to add; all other parts: 0
 SHIFT = {"U1": (0, 2.55), "J2": (0, -1.571)}               # mm in the footprint's own axes, y down
 FIELDS = {"R_0603_1608Metric": "0603", "C_0603_1608Metric": "0603", "C_0805_2012Metric": "0805",
           "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder": "0805", "LED_0805_2012Metric": "0805"}
