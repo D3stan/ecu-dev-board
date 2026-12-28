@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build everything from the scripts and check it. Stops at the first error. Needs KiCad 10. About a minute.
+# Build everything from the scripts and check it. Stops at the first error. Needs KiCad 10. Under a minute.
 #   ./build.sh          all of it
 #   ./build.sh check    without the production files and the pictures
 set -eu
@@ -17,6 +17,7 @@ python3 check_netlist.py
 "$KPY" gen_pcb.py
 kicad-cli pcb drc --refill-zones --save-board --schematic-parity --severity-all --exit-code-violations \
   -o drc.rpt $P.kicad_pcb
+"$KPY" sim/heat.py
 [ "${1:-}" = check ] && exit
 
 OUT=production

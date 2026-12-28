@@ -7,8 +7,11 @@
 Nothing here is measured. Assumptions that matter:
 - The spark is a fast front (1 us) that falls to 0 V in 20 us, or half a sine of 20 us. The bench only
   showed "about -150 V for about 20 us", so tables that depend on the shape show both.
+- A spike of the burst is 2 us wide at its foot, 0.5 us of it the front. The bench did not record the width, and it
+  matters: one table goes up to 10 us.
 - Q1 is the common public 2N3904 SPICE model, D1 the 1N4148 one. A given part differs a little.
-- The Schmitt gate is a switch at the data sheet's thresholds, scaled from 3.0 V to 3.3 V.
+- The Schmitt gate is a switch at the data sheet's thresholds, scaled from 3.0 V to 3.3 V. The data sheet gives only
+  limits; "typical" is the middle between them.
 """
 import itertools
 import math
@@ -17,8 +20,8 @@ import sys
 from ngspice import run
 
 VDD = 3.3
-# 74LVC1G17 (Diodes Inc., 3.0 V row x 1.1): upper and lower threshold, as (low, typical, high)
-VT_UP, VT_DOWN = (1.65, 1.88, 2.20), (0.88, 1.17, 1.46)
+# 74LVC1G17 (Diodes Inc. DS35124, 3.0 V row x 1.1): upper and lower threshold, as (lowest, middle, highest)
+VT_UP, VT_DOWN = (1.65, 1.925, 2.20), (0.88, 1.155, 1.43)
 R1 = 3000          # each of the three series resistors
 R_E = 150          # R4, sets the trigger level
 C1 = 2.2e-9        # C0G
@@ -41,8 +44,6 @@ def spark(t, v, shape="fast"):
         return [(t + 20e-6 * i / 20, v * math.sin(math.pi * i / 20)) for i in range(21)]
     if shape == "square":
         return [(t, 0), (t + 0.5e-6, v), (t + 20e-6, v), (t + 20.5e-6, 0)]
-    if shape == "spike":       # one of the burst: narrow, as on the scope
-        return [(t, 0), (t + 0.5e-6, v), (t + 2e-6, 0)]
     raise ValueError(shape)
 
 
@@ -51,9 +52,10 @@ def ringing(t, v):
     return [p for dt, k in ((0, 1), (40e-6, .8), (85e-6, .7), (130e-6, .6)) for p in spark(t + dt, v * k)]
 
 
-def burst(t, v):
-    """100 spikes, 25 us apart: the closest spacing the bench recorded."""
-    return [p for i in range(100) for p in spark(t + i * 25e-6, v, "spike")]
+def burst(t, v, width=2e-6, flat=False):
+    """100 spikes, 25 us apart: the closest spacing the bench recorded. width is at the foot; pointed or flat on top."""
+    one = [(0, 0), (0.5e-6, v)] + ([(width - 0.5e-6, v)] if flat else []) + [(width, 0)]
+    return [(t + i * 25e-6 + dt, x) for i in range(100) for dt, x in one]
 
 
 def simulate(points, stop, front="gate", c=C1, rs=3 * R1, re=R_E, temp=25, vdd=VDD,
@@ -119,12 +121,12 @@ def trigger(shape="fast", **kw):
     return -hi
 
 
-def burst_limit(**kw):
+def burst_limit(width=2e-6, flat=False, **kw):
     """Weakest burst that gives an edge, in V. C1 adds the spikes up, so it is not the level of one spike."""
     lo, hi = 5.0, 400.0
     while hi - lo > 0.5:
         m = (lo + hi) / 2
-        lo, hi = (lo, m) if edges(simulate(burst(T0, -m), 2.6e-3, **kw)) else (m, hi)
+        lo, hi = (lo, m) if edges(simulate(burst(T0, -m, width, flat), 2.6e-3, **kw)) else (m, hi)
     return -hi
 
 
@@ -166,9 +168,10 @@ def stress():
         ("spark -150 V", spark(T0, -150), {}),
         ("spark -400 V, 20 us flat", sq(-400), {}),
         ("spark -80 V", spark(T0, -80), {}),
-        ("burst to -25 V", burst(T0, -25), {}),
-        ("burst to -40 V", burst(T0, -40), {}),
-        ("burst to -40 V at 85 C", burst(T0, -40), dict(temp=85)),
+        ("burst to -25 V, 2 us spikes", burst(T0, -25), {}),
+        ("burst to -40 V, 2 us spikes", burst(T0, -40), {}),
+        ("burst to -40 V, 2 us spikes, 85 C", burst(T0, -40), dict(temp=85)),
+        ("burst to -25 V, 10 us flat spikes, 85 C", burst(T0, -25, 10e-6, True), dict(temp=85)),
         ("+150 V, 20 us flat (also: wires swapped)", sq(150), {}),
         ("+400 V, 20 us flat (also: wires swapped)", sq(400), {}),
         ("+15 V DC", [(0, 15), (1, 15)], {}),
@@ -223,6 +226,11 @@ def tables():
             *(f"{burst_limit(re=r, temp=t):.0f} V" for t in (25, 85)))
            for n, r in (("not fitted", None), ("470", 470), ("330", 330), ("220", 220), ("**150**", 150),
                         ("120", 120), ("100", 100), ("68", 68), ("47", 47))])
+    table("Weakest burst that gives an edge, by width of its spikes, at 25 / 85 C",
+          ["Spike", *(f"R4 = {r}" for r in (150, 120, 100))],
+          [(f"{w * 1e6:.0f} us, {'flat' if flat else 'pointed'}",
+            *(" / ".join(f"{burst_limit(w, flat, re=r, temp=t):.0f}" for t in (25, 85)) + " V" for r in (150, 120, 100)))
+           for w, flat in ((2e-6, False), (5e-6, False), (5e-6, True), (10e-6, False), (10e-6, True))])
     table("What the parts and the ESP pin see",
           ["Case", "falling edges at the pin", "Q1 emitter, V", "Q1 collector, lowest V", "gate input, lowest V",
            "ESP pin, V", "ESP pin, highest mA"],
