@@ -256,7 +256,7 @@ def Cap(ref, value, lcsc, x, y, fp=C0603, **kw):
 
 # ---------------------------------------------------------------- 1. USB-C at the board's edge
 note("USB-C, the board's own edge: for flashing and service, or as the only supply", 22.86, 20.32, 1.524)
-place("J2", USB, "USB-C edge", 45.72, 30.48, fp="pcb-edge-usb-c:PCBTypeC_14P", fields="below", dx=52.07, dy=-11.43)
+place("J2", USB, "USB-C edge", 45.72, 30.48, fp=PROJECT + ":PCBTypeC_14P_1mm_slots", fields="below", dx=52.07, dy=-11.43)
 XB, YV = 53.34, 30.48
 for pins, bottom in ((("A4", "A9", "B4", "B9"), 38.1), (("A1", "A12", "B1", "B12"), 76.2)):
     for pin in pins:

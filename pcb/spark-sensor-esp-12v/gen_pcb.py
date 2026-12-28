@@ -20,8 +20,7 @@ mm, pt, PAD_XY, OX, OY = v1.mm, v1.pt, v1.PAD_XY, v1.OX, v1.OY
 
 NAME = "spark-sensor-esp-12v"
 PCB_FILE = os.path.join(HERE, NAME + ".kicad_pcb")
-LIBS = {NAME: os.path.join(HERE, NAME + ".pretty"),
-        "pcb-edge-usb-c": os.path.join(HERE, "pcb-edge-usb-c", "pcb-edge-usb-c.pretty")}
+LIBS = {NAME: os.path.join(HERE, NAME + ".pretty")}
 
 pcbnew.KIID.SeedGenerator(0x12E5)  # deterministic UUIDs: same script -> same file
 
@@ -215,7 +214,7 @@ VIAS = {
         (10.0, 6.6), (12.5, 6.6), (15.0, 6.6), (17.5, 6.6), (20.0, 6.6), (27.15, 5.2), (27.15, 7.67),
         # stitching
         (5.0, 41.0), (10.2, 42.0), (5.0, 50.0), (10.3, 50.0), (15.0, 43.5), (15.0, 48.0), (6.0, 37.5), (9.0, 38.5),
-        (24.9, 31.0, 0.5), (27.2, 31.5, 0.5), (27.1, 43.0), (26.9, 21.0, 0.5),
+        (24.9, 31.05, 0.5), (27.2, 31.5, 0.5), (27.1, 43.0), (26.9, 20.9, 0.5),
     ],
 }
 # copper areas that win over ground: (net, layer, corners)

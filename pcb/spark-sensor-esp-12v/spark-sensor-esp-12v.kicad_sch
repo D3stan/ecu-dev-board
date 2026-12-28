@@ -11217,7 +11217,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pcb-edge-usb-c:PCBTypeC_14P"
+		(property "Footprint" "spark-sensor-esp-12v:PCBTypeC_14P_1mm_slots"
 			(at 45.72 30.48 0)
 			(hide yes)
 			(show_name no)

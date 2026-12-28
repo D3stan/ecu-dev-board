@@ -42,7 +42,7 @@ C10U = ("10u", OLD.C0805, "C380347")
 C2U2 = ("2.2u 100V", C1206, "C577211")
 PARTS = {ref: (v, f.replace("spark-sensor-esp:", LIB), c) for ref, (v, f, c) in OLD.PARTS.items()} | {
     "J1": ("BIKE", LIB + "Terminal_1x03_P5.08mm", ""),
-    "J2": ("USB-C edge", "pcb-edge-usb-c:PCBTypeC_14P", ""),
+    "J2": ("USB-C edge", "spark-sensor-esp-12v:PCBTypeC_14P_1mm_slots", ""),
     "F1": ("1A 63V", "Fuse:Fuse_1206_3216Metric", "C136343"),
     "D2": ("1N4007W", SOD123F, "C18199088"),
     "D3": ("RB160M-60", SOD123F, "C84992"),
