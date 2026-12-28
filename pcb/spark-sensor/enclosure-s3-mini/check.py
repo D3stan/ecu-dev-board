@@ -281,7 +281,8 @@ x0 = L + 0.7
 tie = [block(x0, x0 + w, yc - 8, yc + 8, sk[0][1] + 0.3, sk[0][1] + 0.3 + t), block(x0, x0 + w, yc - 8, yc + 8, usb.max.Z + 0.05, usb.max.Z + 0.05 + t),
        block(x0, x0 + w, yc - 8, yc - 8 + t, sk[0][1] + 0.3, usb.max.Z + 0.05 + t), block(x0, x0 + w, yc + 8 - t, yc + 8, sk[0][1] + 0.3, usb.max.Z + 0.05 + t)]
 v = max(common(s, k) for s in tie for k in [base, lid, P["USB-C plug"]] + [Pos(0.5, 0, h) * f for f in bent for h in (0, 5, 12)])
-say(v < 1e-3, "tie %.1f x %.1f mm round ledge and plug; the lid opens with it on" % (w, t), "%.3f" % v, "0")
+v = max([v] + [common(Pos(0, 0, h) * stiff, s) for s in tie + [P["USB-C plug"]] for h in up])
+say(v < 1e-3, "tie %.1f x %.1f mm round ledge and plug; the lid opens with both on" % (w, t), "%.3f" % v, "0")
 zt = (2.2 + 5.0) / 2
 slot = material(base, (0.02, -5, zt), "y")  # outer face of the end wall, cut along y through the tie slot
 inner = slot[1]
