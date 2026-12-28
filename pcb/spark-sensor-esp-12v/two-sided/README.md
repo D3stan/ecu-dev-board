@@ -11,19 +11,22 @@ The circuit and the parts of [spark-sensor-esp-12v](../README.md), with parts on
 | Outline | 28 x 51.7 mm, 1448 mm2 | 23.2 x 45 mm, 1044 mm2: **28 % less** |
 | Placed by JLCPCB | 45 on top | 10 on top, 35 on the bottom |
 | Types | 26 | the same 26 |
+| Price, 5 boards, JLCPCB's quote page, 28 December 2026 | 149.09 EUR | 181.79 EUR, **22 % more** |
 
 Kept: all courtyards, 1 mm around SPARK, the antenna zone, both holes, the USB edge free on both sides of the board, both rows, the terminal. The rule check passes; only the missing tracks are reported (75).
 
 **What sets the size.** Width: the terminal and one hole beside it; the module between the two rows needs nearly the same. Length, along the right edge: row J3, USB, coil, one capacitor, hole. Fewer small parts would not make it smaller. 1 to 2 mm more could go, at the cost of the converter's layout.
 
-## For the quote
+## The quote
+
+The 32.70 EUR more are a second setup (24.03) and a second stencil (7.72), and under 1 EUR for parts and soldering; [all lines](../parts.md#price). The quote was made with the older D4 and USB outline; neither changes the comparison.
 
 - `two-sided-gerbers-NOT-FOR-ORDER.zip`: 2 layers, 0.8 mm, ENIG, 23.2 x 45 mm
 - `jlcpcb/bom.csv` (the same as for the one-sided board) and `jlcpcb/cpl.csv`, assembly on **both sides**, Standard
 
 JLCPCB's [help page](https://jlcpcb.com/help/article/reflow-soldering-principles-and-precautions) says that the side with fewer or smaller parts is soldered first. That is the **bottom** here: it goes through the oven twice, so the module, the coil, the TVS, the button and the 1206 at the TVS are on top. The tallest part below is about 1.8 mm (*estimate*).
 
-Rotations on the bottom are 180 degrees minus KiCad's, plus the correction of the part, as seen from below. All 45 parts fit their pads within 0.3 mm that way. JLCPCB has changed this rule before ([KiBot's notes](https://kibot.readthedocs.io/en/latest/notes_position.html)), so before a real order compare pin 1 of U2, U3, U4 and Q1 in the preview.
+Rotations on the bottom are 180 degrees minus KiCad's, plus the correction of the part, as seen from below. All 45 parts fit their pads within 0.3 mm that way. JLCPCB has changed this rule before ([KiBot's notes](https://kibot.readthedocs.io/en/latest/notes_position.html)), so before a real order look at the preview again. On 28 December 2026 it showed every part on its pads with pin 1 and polarity right, on both sides.
 
 ## What gets worse
 
@@ -31,7 +34,7 @@ Rotations on the bottom are 180 degrees minus KiCad's, plus the correction of th
 |---|---|---|
 | Heat, board mean at 60 C air, 150 mA, cautious / likely | 84 / 78 C | about 93 / 85 C (*estimate*: same heat, 28 % less surface) |
 | Button (80 C), LED (85 C), module | above their limits at 60 C air | about 9 C further above; at 45 C air the button has about 3 C left |
-| Ground on the back | 901 mm2 in one piece, with tracks | at most 412 mm2, before tracks |
+| Ground on the back | 901 mm2 in one piece, with tracks | at most 411 mm2, before tracks |
 | Ground on top | in pieces, the back joins them | about 320 mm2, whole under the module |
 
 - **Noise.** The detector sits under the module, 14 mm from the converter's switching pin and with ground above it: no worse than now. The converter is worse off: its coil is on the other side, so the switching current goes through vias, and there is no unbroken ground near it.
