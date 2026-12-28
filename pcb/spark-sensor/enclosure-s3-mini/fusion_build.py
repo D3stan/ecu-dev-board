@@ -21,10 +21,11 @@ HERE = globals().get("OUT_DIR") or os.path.dirname(os.path.abspath(globals().get
 
 P = [  # name, value or expression in mm, comment
     # printing
+    ("layer", "0.2", "layer height: all heights are whole layers"),
     ("wall_min", "1.6", "thinnest wall: skin outside the lip, floor, tongue"),
     ("lip_t", "1.6", "lip on the base"),
     ("lip_gap", "0.25", "gap between lip and lid"),
-    ("lip_h", "2.5", "height of the lip"),
+    ("lip_h", "3", "height of the lip: room for the catch"),
     ("wall", "wall_min + lip_gap + lip_t", "side wall"),
     ("floor_t", "wall_min", "floor"),
     ("roof_t", "2", "roof of the lid"),
@@ -69,9 +70,11 @@ P = [  # name, value or expression in mm, comment
     ("hdr_h", "2.54", "header plastic"),
     # box
     ("gap_boards", "7", "between the two boards: wires, distance to the antenna"),
-    ("box_h", "28.5", "outer height"),
-    ("z_split", "14.5", "seam"),
-    ("strap_w", "5", "cable tie tunnel, 5 x 2 mm as the first box"),
+    ("box_h", "28.6", "outer height"),
+    ("z_split", "14.6", "seam, top of the base"),
+    ("seam_gap", "0.2", "seam stays open this much: the lid posts must touch the sensor board first and clamp it"),
+    ("z_seam", "z_split + seam_gap", "seam, lower edge of the lid"),
+    ("strap_w", "5.6", "cable tie tunnel: ties up to 4.8 mm"),
     ("strap_h", "2", "cable tie tunnel"),
     ("strap1_x", "x_pcb + 12 mm", "first tunnel"),
     ("strap2_x", "x_s3 + 27 mm + wall_min", "second tunnel: between the pins and the rounded corner"),
@@ -83,9 +86,11 @@ P = [  # name, value or expression in mm, comment
     ("strap_top", "floor_t + strap_h + wall_min", "top of the tunnel blocks"),
     ("x_s3", "x_pcb + pcb_l + gap_boards", "S3 MINI"),
     ("y_s3", "wall + clr", "S3 MINI"),
-    ("z_usb", "box_h - wall_min - plug_clr - plug_h / 2", "USB-C axis"),
-    ("z_s3", "z_usb - usb_axis - s3_t", "S3 MINI, underside"),
+    ("usb_top", "box_h - wall_min", "USB opening, top"),
+    ("usb_bot", "usb_top - plug_h - 2 * plug_clr", "USB opening, bottom"),
+    ("z_s3", "floor(((usb_top + usb_bot) / 2 - usb_axis - s3_t) / layer + 0.01) * layer", "S3 MINI, underside: plug in the middle of its opening, down to a whole layer"),
     ("z_s3top", "z_s3 + s3_t", "S3 MINI, top side"),
+    ("z_usb", "z_s3top + usb_axis", "USB-C axis"),
     # screws, as the first box: M3 from below, through the board, into the lid posts
     ("cbore_d", "6.2", "screw head"),
     ("cbore_h", "3.2", "screw head"),
@@ -104,20 +109,27 @@ P = [  # name, value or expression in mm, comment
     ("tongue_room", "0.8", "free space behind"),
     ("btn_gap", "0.3", "tongue to button at rest"),
     ("pip_h", "wall + clr - tongue_t - s3_btn_out - btn_gap", "pip on the tongue"),
-    ("pad_h", "1", "raised pad to feel with gloves; flush with the wall = end of travel"),
+    ("pad_h", "1.5", "raised pad to feel with gloves; flush with the wall = end of travel"),
+    # catch at the USB end: two spring fingers in the end wall of the lid, beside the USB opening
+    ("snap_w", "4.8", "finger, width"),
+    ("snap_slit", "0.6", "slit beside the finger"),
+    ("snap_d", "0.5", "ridge of the finger behind the lip = how far it bends to open"),
+    ("snap_play", "0.2", "ridge to groove"),
     # small parts
     ("led_d", "4.4", "LED window"),
     ("led_skin", "0.6", "LED window: plastic left; 0.01 = open hole to fill"),
     ("rst_d", "2", "hole for a pin, reset"),
-    ("peg_d", "1.7", "pegs in the 2 mm holes of the S3 MINI"),
+    ("peg_d", "1.8", "pegs in the 2 mm holes of the S3 MINI"),
     ("peg_h", "1", "pegs"),
     ("j1_hole", "j1_pitch - wall_min", "J1: lid holes and wire openings"),
     ("anc_ri", "3.7", "cable anchor: ring slot, inner radius"),
     ("anc_w", "1.6", "cable anchor: slot, for mini ties 2.5 x 1.1 mm"),
     ("anc_h", "2.8", "cable anchor: slot height"),
     ("anc_off", "1.9", "cable anchor: ring centre outside the box"),
-    ("anc_z", "2.2", "cable anchor, spark end"),
-    ("anc_z2", "strap_top + 1 mm", "cable anchor, USB end"),
+    ("anc_z", "2.2", "cable anchor"),
+    ("ledge_tie", "3.8", "ledge under the USB plug: tunnel for a tie up to 3.6 mm"),
+    ("ledge_h", "2", "ledge: height of the tunnel"),
+    ("ledge_l", "0.6 mm + ledge_tie + 1.8 mm", "ledge, beyond the end wall"),
     ("text_d", "0.4", "engraving"),
 ]
 
@@ -267,11 +279,14 @@ class Part:
         inp.edgeSetInputs.addConstantRadiusEdgeSet(col, VI.createByString(r), False)
         f.add(inp).name = name
 
-    def rim_chamfer(self, name, z, size):
+    def rim_chamfer(self, name, z, size, inset="0 mm"):
+        """Chamfer all edges at height z, except those nearer than `inset` to the outside."""
+        i = val(inset) - 1e-5
         col = adsk.core.ObjectCollection.create()
         for e in self.body.edges:
             bb = e.boundingBox
-            if abs(bb.minPoint.z - val(z)) < 1e-5 and abs(bb.maxPoint.z - val(z)) < 1e-5:
+            if abs(bb.minPoint.z - val(z)) < 1e-5 and abs(bb.maxPoint.z - val(z)) < 1e-5 \
+                    and min(bb.minPoint.x, bb.minPoint.y, val("box_l") - bb.maxPoint.x, val("box_w") - bb.maxPoint.y) > i:
                 col.add(e)
         c = self.comp.features.chamferFeatures
         inp = c.createInput2()
@@ -294,8 +309,9 @@ class Part:
         inp.edgeSetInputs.addConstantRadiusEdgeSet(col, VI.createByString(r), False)
         f.add(inp).name = name
 
-    def text(self, name, items, z0, z1):
-        """Engrave text: (string, centre x, centre y, height, rotation in degrees), each along a dimensioned line."""
+    def text(self, name, items, z0, z1, island=2.0):
+        """Engrave text: (string, centre x, centre y, height, rotation in degrees), each along a dimensioned line.
+        Islands inside the letters under `island` mm2 are removed."""
         s = self.sketch("XY", name)
         for t, x, y, h, rot in items:
             half = "%f mm" % (len(t) * h * 0.55 + 2)
@@ -313,7 +329,21 @@ class Part:
             i.setAsAlongPath(ln, True, adsk.core.HorizontalAlignments.CenterHorizontalAlignment, 0)
             s.sketchTexts.add(i)
         s.isComputeDeferred = False
-        return self.extrude(name, z0, z1, CUT, list(s.sketchTexts))
+        self.extrude(name, z0, z1, CUT, list(s.sketchTexts))
+        # the inside of A, R, P, D, B would be a crumb of plastic alone on the print bed: cut it away
+        col = adsk.core.ObjectCollection.create()
+        for f in self.body.faces:
+            bb = f.boundingBox
+            if abs(bb.minPoint.z - val("box_h")) < 1e-5 and f.area < island / 100:
+                col.add(f)
+        e = self.comp.features.extrudeFeatures
+        i = e.createInput(col, CUT)
+        i.setOneSideExtent(adsk.fusion.DistanceExtentDefinition.create(VI.createByString("text_d")),
+                           adsk.fusion.ExtentDirections.NegativeExtentDirection)
+        i.participantBodies = [self.body]
+        e.add(i).name = name + ", crumbs"
+        print(name, "crumbs cut away:", col.count, ["%.2f mm2" % (100 * f.area) for f in self.body.faces
+              if abs(f.boundingBox.minPoint.z - val("box_h")) < 1e-5 and f.area < 0.1], "left")
 
 
 def build_base():
@@ -364,16 +394,12 @@ def build_base():
     # tunnels for cable ties, anchors for the two cables, wires of J1
     for n, x in (("1", "strap1_x"), ("2", "strap2_x")):
         b.box("tie tunnel " + n, x, x + " + strap_w", "-1 mm", "box_w + 1 mm", "floor_t", "floor_t + strap_h", CUT)
-    b.box("USB anchor block", "box_l - anc_ri - anc_w + anc_off - wall_min", "box_l - wall + 0.5 mm",
-          "y_s3 + s3_w / 2 - anc_ri - anc_w - 1 mm", "y_s3 + s3_w / 2 + anc_ri + anc_w + 1 mm", "strap_top - 0.5 mm",
-          "anc_z2 + anc_h + wall_min")
     b.ring_cut("spark wire anchor", "-1 * anc_off", "y_pcb + j1_y", "anc_z")
-    b.ring_cut("USB cable anchor", "box_l + anc_off", "y_s3 + s3_w / 2", "anc_z2")
-    zw = "z_pcb + pcb_t + j1_wire_z"
+    zw = "(z_pcb + pcb_t + j1_wire_z %s j1_hole / 2) / layer"
     for n, s in (("GND", "-"), ("SPARK", "+")):
         y = "y_pcb + j1_y %s j1_pitch / 2" % s
         b.box("wire opening " + n, "-1 mm", "wall + 0.1 mm", y + " - j1_hole / 2", y + " + j1_hole / 2",
-              zw + " - j1_hole / 2", zw + " + j1_hole / 2", CUT)
+              "floor(%s) * layer" % zw % "-", "ceil(%s) * layer" % zw % "+", CUT)
 
     # 0 button: a tongue of the side wall, free on three sides, printed upright
     x0, x1 = "x_s3 + tongue_u", "x_s3 + tongue_u + tongue_w"
@@ -391,24 +417,45 @@ def build_base():
             x0 + " + 0.5 mm", x1 + " - 0.5 mm")
 
     # closes the USB notch of the lid from below, so that the lid prints without a wide bridge
-    b.box("USB tab", "box_l - wall", "box_l", "y_s3 + s3_w / 2 - plug_w / 2 - plug_clr + lip_gap",
-          "y_s3 + s3_w / 2 + plug_w / 2 + plug_clr - lip_gap", "z_split - ch_seam", "z_usb - plug_h / 2 - plug_clr")
+    y0, y1 = "box_w / 2 - plug_w / 2 - plug_clr", "box_w / 2 + plug_w / 2 + plug_clr"  # USB opening
+    t0, t1 = y0 + " + lip_gap", y1 + " - lip_gap"
+    b.box("USB tab", "box_l - wall", "box_l", t0, t1, "z_split - ch_seam", "usb_bot")
+
+    # ledge under the USB plug: a cable tie goes through it and around the plug
+    low = "usb_bot - ledge_h - 2 * wall_min"
+    b.prism("USB ledge", "XZ", [("box_l - 0.5 mm", "usb_bot"), ("box_l + ledge_l", "usb_bot"), ("box_l + ledge_l", low),
+                                ("box_l", low + " - ledge_l"), ("box_l - 0.5 mm", low + " - ledge_l")], t0, t1)
+    b.box("USB ledge tie", "box_l + 0.6 mm", "box_l + 0.6 mm + ledge_tie", t0 + " - 1 mm", t1 + " + 1 mm",
+          "usb_bot - wall_min - ledge_h", "usb_bot - wall_min", CUT)
+    for n, y in (("RST", t0), ("0", t1)):
+        b.fillet_at("USB ledge corner " + n, "box_l + ledge_l", y, "(usb_bot + %s) / 2" % low, "1 mm")
+
+    # behind the two fingers of the lid: a fence that stops the S3 MINI, and a groove in the lip for their ridges
+    face = "box_l - wall_min - lip_gap"
+    d = "snap_d + snap_play"
+    zg = "z_seam + lip_gap + 2 * snap_d + 0.2 mm + snap_play"  # roof of the groove at the face of the lip, 45 degrees
+    for n, a0, a1, g0, g1 in (("RST", y0 + " - snap_w - snap_slit - 0.1 mm", y0, y0 + " - snap_w - 0.4 mm", y0 + " + 0.2 mm"),
+                              ("0", y1, y1 + " + snap_w + snap_slit + 0.1 mm", y1 + " - 0.2 mm", y1 + " + snap_w + 0.4 mm")):
+        b.box("S3 fence usb " + n, "box_l - wall", face, a0, a1, lip_top, "z_s3top")
+        b.prism("catch groove " + n, "XZ", [(face + " + 0.1 mm", "z_split"), (face + " + 0.1 mm", zg + " + 0.1 mm"),
+                                            (face + " - (%s)" % d, "%s - (%s)" % (zg, d)), (face + " - (%s)" % d, "z_split")], g0, g1, CUT)
     return b
 
 
 def build_lid():
     l = Part("Lid")
-    l.box("lid block", "0 mm", "box_l", "0 mm", "box_w", "z_split", "box_h", NEW)
+    l.box("lid block", "0 mm", "box_l", "0 mm", "box_w", "z_seam", "box_h", NEW)
     l.body.name = "Lid"
-    l.corners("outer corners", "0 mm", "r_out", "z_split", "box_h")
+    l.corners("outer corners", "0 mm", "r_out", "z_seam", "box_h")
     l.rim_chamfer("top chamfer", "box_h", "ch_top")
-    l.rim_chamfer("seam chamfer", "z_split", "ch_seam")
+    l.rim_chamfer("seam chamfer", "z_seam", "ch_seam")
     i = "wall_min"
-    l.box("room for the lip", i, "box_l - " + i, i, "box_w - " + i, "z_split", "z_split + lip_h + 0.2 mm", CUT)
-    l.corners("lip room corners", i, "r_out - " + i, "z_split", "z_split + lip_h + 0.2 mm")
+    l.box("room for the lip", i, "box_l - " + i, i, "box_w - " + i, "z_seam", "z_split + lip_h + 0.2 mm", CUT)
+    l.corners("lip room corners", i, "r_out - " + i, "z_seam", "z_split + lip_h + 0.2 mm")
     top = "z_split + lip_h + 0.2 mm"
     l.box("inside", "wall", "box_l - wall", "wall", "box_w - wall", top, "box_h - roof_t", CUT)
     l.corners("inside corners", "wall", "r_out - wall", top, "box_h - roof_t")
+    l.rim_chamfer("lead-in for the S3 MINI", top, "0.8 mm", "wall")
 
     roof = "box_h - roof_t + 0.5 mm"
     m3 = [("x_pcb + hole_x", "y_pcb + hole_y1"), ("x_pcb + hole_x", "y_pcb + hole_y2")]
@@ -419,7 +466,7 @@ def build_lid():
     j = [("x_pcb + j1_x", "y_pcb + j1_y - j1_pitch / 2"), ("x_pcb + j1_x", "y_pcb + j1_y + j1_pitch / 2")]
     r = "(j1_hole / 2 + wall_min)"
     l.box("J1 guide", "x_pcb + j1_x - " + r, "x_pcb + j1_x + " + r, "y_pcb + j1_y - j1_pitch / 2 - " + r,
-          "y_pcb + j1_y + j1_pitch / 2 + " + r, "z_pcb + pcb_t + j1_h + 0.3 mm", roof)
+          "y_pcb + j1_y + j1_pitch / 2 + " + r, "z_pcb + pcb_t + j1_h + 0.4 mm", roof)
     l.cyl("J1 screw holes", j, "j1_hole", "z_pcb + pcb_t + j1_h", "box_h + 1 mm", CUT)
 
     # pads that hold the S3 MINI down, beside the antenna and between the parts
@@ -430,9 +477,22 @@ def build_lid():
     l.box("pad RST usb", "x_s3 + 29.5 mm", "x_s3 + 33.5 mm", a + " + 5.3 mm", a + " + 7.4 mm", z, roof)
     l.box("pad 0 usb", "x_s3 + 27.4 mm", "x_s3 + 30 mm", a + " + 17.9 mm", a + " + 21.6 mm", z, roof)
 
-    c = "y_s3 + s3_w / 2"
-    l.box("USB notch", "box_l - wall - clr - 0.5 mm", "box_l + 1 mm", c + " - plug_w / 2 - plug_clr", c + " + plug_w / 2 + plug_clr",
-          "z_split - 1 mm", "z_usb + plug_h / 2 + plug_clr", CUT)
+    y0, y1 = "box_w / 2 - plug_w / 2 - plug_clr", "box_w / 2 + plug_w / 2 + plug_clr"
+    l.box("USB notch", "box_l - wall - clr - 0.5 mm", "box_l + 1 mm", y0, y1, "z_split - 1 mm", "usb_top", CUT)
+
+    # catch: a finger on each side of the USB notch, thin from the roof down, with a ridge that sits under the lip
+    skin, zr = "box_l - wall_min", "box_h - roof_t"
+    h = "lip_gap + snap_d"
+    for n, s, y in (("RST", "-", y0), ("0", "+", y1)):
+        def out(e, s=s, y=y):
+            return "%s %s (%s)" % (y, s, e)
+        pair = lambda a, b, s=s: (a, b) if s == "-" else (b, a)
+        l.box("catch room " + n, "box_l - wall - 0.1 mm", skin, *pair(out("snap_w + snap_slit + 0.4 mm"), y), "z_split - 1 mm", zr, CUT)
+        l.box("catch slit " + n, skin + " - 0.1 mm", "box_l + 1 mm", *pair(out("snap_w + snap_slit"), out("snap_w")), "z_split - 1 mm", zr, CUT)
+        l.prism("catch ridge " + n, "XZ", [(skin + " + 0.4 mm", "z_seam"), (skin, "z_seam"), (skin + " - (%s)" % h, "z_seam + " + h),
+                                           (skin + " - (%s)" % h, "z_seam + %s + 0.2 mm" % h), (skin, "z_seam + 2 * (%s) + 0.2 mm" % h),
+                                           (skin + " + 0.4 mm", "z_seam + 2 * (%s) + 0.2 mm" % h)], *pair(out("snap_w"), out("0 mm")))
+        l.fillet_at("catch root " + n, skin, out("snap_w / 2"), zr, "0.8 mm")
     l.box("tongue notch", "x_s3 + tongue_u - tongue_slit", "x_s3 + tongue_u + tongue_w + tongue_slit", "box_w - wall - 0.1 mm",
           "box_w + 1 mm", "z_split - 1 mm", "tongue_z1 + tongue_slit", CUT)
     l.sketch("XZ", "reset pin hole")
@@ -443,8 +503,8 @@ def build_lid():
     z0, z1 = "box_h - text_d", "box_h + 0.1 mm"
     l.text("labels", [("SPARK", "x_pcb + j1_x + 3 mm", "y_pcb + j1_y + 7.4 mm", 3.0, 0),
                       ("GND", "x_pcb + j1_x + 1 mm", "y_pcb + j1_y - 7.4 mm", 3.0, 0),
-                      ("USB", "x_s3 + s3_l - 3.2 mm", c, 3.0, 90),
-                      ("0", "x_s3 + tongue_u + tongue_w / 2", "box_w - 3.6 mm", 3.0, 0),
+                      ("USB", "x_s3 + s3_l - 3.2 mm", "box_w / 2", 3.0, 90),
+                      ("0", "x_s3 + tongue_u + tongue_w / 2", "box_w - 4.2 mm", 5.0, 0),
                       ("RST", "x_s3 + s3_btn_u - 1.5 mm", "3.6 mm", 3.0, 0)], z0, z1)
     bx, by = "x_pcb + 15 mm", "y_pcb + j1_y"
     bolt = [(1.5, 4.2), (-2.1, -0.6), (-0.2, -0.6), (-1.5, -4.2), (2.1, 0.6), (0.2, 0.6)]
@@ -578,20 +638,17 @@ def run(context):
         design.timeline.moveToBeginning()
         design.timeline.deleteAllAfterMarker()
     ups = design.userParameters
-    todo = [p for p in P if not ups.itemByName(p[0])]
+    for p in list(ups):  # a run on the same design: no old formula may stay in the way of a new one
+        p.expression = "1 mm"
+    for p in list(ups):
+        if p.name not in [q[0] for q in P]:
+            p.deleteMe()  # left over from an older version of this script
     for n, e, c in P:
-        if ups.itemByName(n):
-            ups.itemByName(n).expression = e if not e.replace(".", "").isdigit() else e + " mm"
-    while todo:  # some expressions name parameters that come later in the list
-        rest = []
-        for n, e, c in todo:
-            words = "".join(ch if ch.isalnum() or ch == "_" else " " for ch in e).split()
-            if any(w in [q[0] for q in todo] for w in words):
-                rest.append((n, e, c))
-            else:
-                ups.add(n, VI.createByString(e if not e.replace(".", "").isdigit() else e + " mm"), "mm", c)
-        assert len(rest) < len(todo), rest
-        todo = rest
+        if not ups.itemByName(n):
+            ups.add(n, VI.createByString("1 mm"), "mm", c)
+    for n, e, c in P:
+        ups.itemByName(n).expression = e + " mm" if e.replace(".", "").isdigit() else e
+        ups.itemByName(n).comment = c
 
     base = build_base()
     lid = build_lid()

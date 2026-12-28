@@ -24,6 +24,8 @@ VIEWS = [
     ("render-print-orientation", ("Base", "Lid"), (0.9, -1.0, 1.3), 100, (43, 36, 6), "print", None),
     ("render-section-long", ALL, (0, 1, 0), 62, (43.4, 16, 14), "", ("y", 16.0)),
     ("render-section-button", ALL, (1, 0, 0), 34, (43, 16.5, 14), "", ("x", 79.4)),
+    ("render-section-catch", ("Base", "Lid"), (0, 1, 0), 30, (82, 16, 17), "", ("y", 7.4)),
+    ("render-catch-and-ledge", ("Base", "Lid"), (1.3, -0.9, 0.7), 66, (75, 16, 20), "up", None),
 ]
 
 
@@ -69,7 +71,9 @@ def run(context):
     app.userInterface.terminateActiveCommand()
     for o in occ.values():  # drops the highlight of whatever is under the mouse pointer
         app.userInterface.activeSelections.add(o)
-    app.userInterface.activeSelections.clear()
+        adsk.doEvents()
+        app.userInterface.activeSelections.clear()
+        adsk.doEvents()
     for name, shown, eye, width, centre, lid, cut in VIEWS:
         for k, o in occ.items():
             o.isLightBulbOn = k in shown
