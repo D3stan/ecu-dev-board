@@ -217,6 +217,8 @@ def main(check):
         o, i, mean = ripple(vin, amps, ind=8e-6)
         print(f"{vin} | {amps} | {o * 1e3:.1f} | {i * 1e3:.0f} | (mean {mean:.2f} V)")
         need(o < 0.02, f"ripple {o * 1e3:.0f} mV")
+    print("When Wi-Fi starts to send, 3.3 V also jumps by 50 to 65 mV (estimate by TI's rule). Espressif asks for less than 80 mV "
+          "on the ESP32\nand gives no number for the S3.")
     print("CHECK:", "FAILED\n  " + "\n  ".join(bad) if bad else "all passed")
     return bool(check and bad)
 
