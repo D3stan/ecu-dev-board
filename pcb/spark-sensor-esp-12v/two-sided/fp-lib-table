@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "spark-sensor-esp-12v")(type "KiCad")(uri "${KIPRJMOD}/../spark-sensor-esp-12v.pretty")(options "")(descr "Trimmed copies of KiCad footprints, see gen_footprints.py"))
+	(lib (name "pcb-edge-usb-c")(type "KiCad")(uri "${KIPRJMOD}/../pcb-edge-usb-c/pcb-edge-usb-c.pretty")(options "")(descr "USB-C socket made of the board's edge, CC0, see its README"))
+)
